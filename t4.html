@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主題四｜授業研究與教師專業學習社群</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F1E9DA; --washi-deep:#E9DFC9; --sumi:#242019; --sumi-soft:#4A443B;
+  --indigo:#1F3A52; --indigo-deep:#152A3D; --vermilion:#A8452A; --vermilion-deep:#8B3821;
+  --gold:#B08D4F; --gold-soft:#D9C48F; --moss:#5B6B4C; --line:#D6C8A8;
+  --serif-jp:'Shippori Mincho','Zen Old Mincho',serif;
+  --serif-zh:'Noto Serif TC',serif; --sans-zh:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--washi); color:var(--sumi); font-family:var(--sans-zh); line-height:1.8;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+:focus-visible{outline:2px solid var(--vermilion); outline-offset:3px;}
+
+.topbar{position:sticky; top:0; z-index:50; background:rgba(241,233,218,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:var(--serif-jp); font-weight:700; letter-spacing:.03em; font-size:1rem; color:var(--indigo-deep);}
+.topnav{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
+.topnav a{font-family:var(--sans-zh); font-size:.82rem; font-weight:500; border:1px solid transparent; color:var(--sumi-soft); padding:7px 12px; border-radius:3px; transition:all .2s ease;}
+.topnav a:hover{color:var(--indigo-deep); border-color:var(--line);}
+.topnav a.active{background:var(--indigo-deep); color:var(--washi); border-color:var(--indigo-deep);}
+
+.doc-hero{background:var(--indigo-deep); color:var(--washi); padding:50px 0 40px;}
+.back-btn{display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid rgba(241,233,218,.35); color:var(--washi); padding:8px 16px; border-radius:2px; font-size:.8rem; margin-bottom:24px;}
+.back-btn:hover{background:rgba(241,233,218,.1);}
+.doc-hero-top{display:flex; align-items:center; gap:18px; margin-bottom:14px;}
+.doc-num{width:54px; height:54px; border-radius:50%; border:1.5px solid var(--gold-soft); color:var(--gold-soft); font-family:var(--serif-jp); font-weight:700; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-eyebrow{font-size:.75rem; letter-spacing:.2em; color:var(--gold-soft); font-weight:600;}
+.doc-hero h1{font-family:var(--serif-jp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; margin:6px 0 8px;}
+.doc-hero .tag{font-family:var(--serif-zh); color:#CBD8E2; font-size:.98rem; max-width:66ch;}
+
+.doc-toc{position:sticky; top:57px; z-index:40; background:var(--washi-deep); border-bottom:1px solid var(--line); overflow-x:auto;}
+.doc-toc-inner{max-width:900px; margin:0 auto; padding:0 28px; display:flex; gap:4px; white-space:nowrap;}
+.doc-toc a{font-size:.8rem; color:var(--sumi-soft); padding:12px 12px; border-bottom:2px solid transparent;}
+.doc-toc a:hover{color:var(--indigo-deep);}
+
+.doc-body{padding:44px 0 30px;}
+.doc-section{padding:36px 0; border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-section h2{font-family:var(--serif-jp); font-size:1.35rem; font-weight:700; color:var(--indigo-deep); margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+.doc-section h2 .mark{color:var(--vermilion); font-size:1rem;}
+.doc-section h3{font-family:var(--serif-jp); font-size:1.05rem; font-weight:700; color:var(--vermilion-deep); margin:26px 0 10px;}
+.doc-p{font-family:var(--serif-zh); color:var(--sumi-soft); margin-bottom:14px; max-width:74ch; font-size:.98rem;}
+.doc-ul{margin:8px 0 18px 22px; color:var(--sumi-soft); font-size:.94rem;}
+.doc-ul li{margin-bottom:8px;}
+.doc-ul.compact li{margin-bottom:4px;}
+
+.lead-text{font-family:var(--serif-zh); font-size:1.03rem; color:var(--sumi); padding:22px 26px; background:#FBF7EE; border-left:3px solid var(--vermilion); border-radius:0 4px 4px 0; margin-bottom:10px;}
+.tip-box{background:rgba(91,107,76,.08); border:1px dashed var(--moss); border-radius:4px; padding:16px 20px; font-size:.9rem; color:#3E4A34; margin:20px 0;}
+.tip-box b{color:var(--moss); font-family:var(--serif-jp);}
+
+.timeline{position:relative; padding-left:26px; margin:10px 0;}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1.5px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:20px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); border:2px solid var(--washi); box-shadow:0 0 0 1.5px var(--vermilion);}
+.tl-time{font-family:var(--serif-jp); font-weight:700; color:var(--indigo-deep); font-size:.9rem; margin-bottom:2px;}
+.tl-event{font-size:.9rem; color:var(--sumi-soft);}
+
+table.doc-table{width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0 22px;}
+table.doc-table th{background:var(--indigo-deep); color:var(--washi); padding:10px 14px; text-align:left; font-family:var(--serif-jp); font-weight:600; font-size:.78rem;}
+table.doc-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--sumi-soft); vertical-align:top;}
+table.doc-table tr:nth-child(even) td{background:#F8F2E3;}
+table.doc-table td:first-child{font-weight:600; color:var(--sumi);}
+
+.q-list{list-style:none; margin-top:8px;}
+.q-list li{position:relative; padding:13px 0 13px 34px; border-bottom:1px solid var(--line); font-size:.93rem; color:var(--sumi-soft); font-family:var(--serif-zh);}
+.q-list li::before{content:"問"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:var(--vermilion); color:var(--washi); font-size:.65rem; font-family:var(--serif-jp); display:flex; align-items:center; justify-content:center;}
+
+.kw-table{width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px;}
+.kw-table th{text-align:left; padding:9px 14px; font-family:var(--serif-jp); font-size:.76rem; color:var(--gold); border-bottom:2px solid var(--gold);}
+.kw-table td{padding:9px 14px; border-bottom:1px solid var(--line);}
+.kw-table td:nth-child(1){font-weight:600; color:var(--sumi);}
+.kw-table td:nth-child(2){color:var(--vermilion-deep); font-family:var(--serif-jp);}
+.kw-table td:nth-child(3){color:var(--sumi-soft); font-style:italic;}
+
+.note{font-size:.82rem; color:#8C8578; margin-top:26px; border-top:1px dashed var(--line); padding-top:16px;}
+
+.docnav-btns{display:flex; justify-content:space-between; gap:14px; padding:30px 0 60px; flex-wrap:wrap;}
+.docnav-btns a{font-size:.85rem; color:var(--indigo-deep); border:1px solid var(--line); padding:10px 18px; border-radius:2px; background:#FBF7EE;}
+.docnav-btns a:hover{border-color:var(--gold);}
+
+footer{background:var(--sumi); color:var(--washi-deep); padding:36px 0 26px; text-align:center;}
+footer p{font-size:.76rem; color:#8C8578;}
+
+@media (max-width:640px){.topnav{display:none;} .doc-hero{padding:40px 0 30px;}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">115年度國民教育中央輔導團日本出國考察</div>
+    <nav class="topnav">
+      <a href="index.html">總覽</a>
+      <a href="t1.html">主題一</a>
+      <a href="t2.html">主題二</a>
+      <a href="t3.html">主題三</a>
+      <a href="t4.html" class="active">主題四</a>
+      <a href="t5.html">主題五</a>
+      <a href="etiquette.html">禮儀手冊</a>
+    </nav>
+  </div>
+</div>
+
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-btn" href="index.html">← 返回六冊總覽</a>
+    <div class="doc-hero-top">
+      <div class="doc-num">四</div>
+      <div>
+        <div class="doc-eyebrow">對應主題：授業研究（Lesson Study）與教師專業學習社群</div>
+        <h1>授業研究與教師專業學習社群</h1>
+      </div>
+    </div>
+    <p class="tag">釐清三個容易混淆的概念：授業研究・學習共同體・知識構成型拼圖法</p>
+  </div>
+</section>
+
+<nav class="doc-toc">
+  <div class="doc-toc-inner">
+    <a href="#intro">導言</a>
+    <a href="#s1">一・時間軸</a>
+    <a href="#s2">二・授業研究</a>
+    <a href="#s3">三・學習共同體</a>
+    <a href="#s4">四・知識構成型拼圖法</a>
+    <a href="#s5">五・研修體系</a>
+    <a href="#s6">六・三者對照</a>
+    <a href="#s7">七・觀察提問</a>
+    <a href="#s8">八・關鍵詞</a>
+    <a href="#s9">九・延伸閱讀</a>
+  </div>
+</nav>
+
+<main class="wrap doc-body">
+
+  <div class="doc-section" id="intro">
+    <h2><span class="mark">★</span>導言</h2>
+    <div class="lead-text">授業研究是方法與制度（教師共同研究課堂的循環），學習共同體是學校改革的哲學與願景（授業研究是它的引擎之一），知識構成型拼圖法是課堂操作的具體框架（協同學習的一種可複製設計）。三者都指向同一件事：把「學」而非「教」放在課堂的中心。</div>
+    <p class="doc-p">這三個概念在中文語境中容易被混用，本手冊逐一釐清源流、主張與現場樣態，協助在觀課時判斷眼前的課堂屬於哪一種（或哪幾種的混合），並用對方的語言提出有深度的問題。</p>
+  </div>
+
+  <div class="doc-section" id="s1">
+    <h2><span class="mark">一</span>政策發展時間軸一覽</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">1872</div><div class="tl-event">《學制》頒布，師範學校成立；明治期師範附屬小學發展出「批評授業」——授業研究的原型</div></div>
+      <div class="tl-item"><div class="tl-time">1900s</div><div class="tl-event">「授業批評會」在全國師範附屬校制度化，隨後擴散至一般公立校</div></div>
+      <div class="tl-item"><div class="tl-time">1947</div><div class="tl-event">戰後新學制；校內研修逐步成為日本學校的日常文化</div></div>
+      <div class="tl-item"><div class="tl-time">1986</div><div class="tl-event">三宅なほみ赴美研究認知科學，奠定「建設性交互作用」理論起點</div></div>
+      <div class="tl-item"><div class="tl-time">1995</div><div class="tl-event">TIMSS 錄影研究拍下日本數學課堂</div></div>
+      <div class="tl-item"><div class="tl-time">1998</div><div class="tl-event">佐藤學與大瀨敏昭共同創設濱之鄉小學校——「學習共同體」第一所前導學校</div></div>
+      <div class="tl-item"><div class="tl-time">1999</div><div class="tl-event">Stigler ＆ Hiebert《The Teaching Gap》出版，"Lesson Study" 一詞進入英語世界</div></div>
+      <div class="tl-item"><div class="tl-time">2006〜</div><div class="tl-event">學習共同體擴散至韓、中、台、印尼、越南等地；世界授業研究學會成立，授業研究全球化</div></div>
+      <div class="tl-item"><div class="tl-time">2008</div><div class="tl-event">東京大學設立 CoREF，發展「知識構成型拼圖法」</div></div>
+      <div class="tl-item"><div class="tl-time">2010</div><div class="tl-event">埼玉縣教委與 CoREF 合作，展開協同學習與縣級行政體系結合的大規模案例</div></div>
+      <div class="tl-item"><div class="tl-time">2012</div><div class="tl-event">《學習的革命》中譯出版，台灣掀起學習共同體推動熱潮</div></div>
+      <div class="tl-item"><div class="tl-time">2017</div><div class="tl-event">新學習指導要領：「主體的、對話的、深度的學習」入法——協同學習成為國家課程語言</div></div>
+      <div class="tl-item"><div class="tl-time">2019</div><div class="tl-event">GIGA School 構想啟動（一人一機）</div></div>
+      <div class="tl-item"><div class="tl-time">2021</div><div class="tl-event">《令和的日本型學校教育》答申：「個別最適」×「協働」雙軸；佐藤學出版對ICT化的批判專書</div></div>
+      <div class="tl-item"><div class="tl-time">2022</div><div class="tl-event">廢除教師執照更新制，轉向「研修履歷＋對話式育成」的新研修體制</div></div>
+      <div class="tl-item"><div class="tl-time">2024〜</div><div class="tl-event">NEXT GIGA：政策焦點轉向「數位環境下如何維持學習深度」</div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="s2">
+    <h2><span class="mark">二</span>授業研究（Lesson Study）</h2>
+    <h3>2.1　一百五十年的教師文化，不是一套「新方法」</h3>
+    <p class="doc-p">授業研究誕生於明治初期的師範學校附屬小學。當時為了訓練新式教師，發展出「大家一起看一堂課、再一起批評討論」的做法，此後一個半世紀從未中斷，內化為日本教師職業文化的一部分。理解這一點很重要：在日本，觀課議課不是政策要求出來的，而是「教師這一行本來就這樣做」。這解釋了為什麼它能撐過歷次教改的震盪，也解釋了為什麼各國移植時經常「有形式、無靈魂」——形式可以複製，一百五十年的職業文化無法速成。</p>
+    <p class="doc-p">1999年，Stigler 與 Hiebert 在《The Teaching Gap》中比較美、德、日三國的數學課堂錄影，指出日本教師透過授業研究進行「緩慢而集體的教學改進」，並創造了 "Lesson Study" 這個英譯詞，讓授業研究成為全球教師專業發展研究的顯學。</p>
+    <h3>2.2　完整循環：三個階段，缺一不可</h3>
+    <p class="doc-p">循環結構為：①事前研究（教材研究＋共同備課，產出學習指導案）→ ②研究授業（公開課，一人授課、全員觀察）→ ③事後協議會（議課，產出對「學習如何發生／為何未發生」的集體理解）→ 回到①，展開下一輪循環。</p>
+    <p class="doc-p">① 事前研究，是台灣移植版最常被壓縮的一段。日本教師的共同備課從「教材研究」開始——不是討論怎麼教，而是先徹底研究教材本身：這個單元在整個學科結構中的位置、學生既有概念與可能的迷思、不同教科書的處理差異。產出物是學習指導案，其標準結構值得認識，因為觀課時人手一份：</p>
+    <table class="doc-table">
+      <thead><tr><th>指導案欄位</th><th>內容</th><th>觀課時的用法</th></tr></thead>
+      <tbody>
+        <tr><td>單元觀（教材觀）</td><td>這個單元的學科本質與價值</td><td>看教師對教材的理解深度</td></tr>
+        <tr><td>學生觀</td><td>本班學生的先備狀態與具體樣貌</td><td>日本指導案常具體到「某類型的孩子可能卡在哪」</td></tr>
+        <tr><td>指導觀</td><td>教學設計的核心構想</td><td>設計意圖與課堂實際的落差是議課素材</td></tr>
+        <tr><td>本時展開</td><td>逐段流程：發問＋預想的學生反應</td><td>對照「預想反應」與「實際反應」——協議會最有生產性的討論點</td></tr>
+        <tr><td>板書計畫</td><td>整堂課黑板的完整設計圖</td><td>日本課堂的板書是「一堂課思考歷程的地圖」，值得記錄研究</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">② 研究授業：一位教師授課，同僚（有時加上外部研究者、他校教師）進場觀察。關鍵規範：觀察者看的是學生，不是教師。資深觀察者通常「認養」一個小組甚至一個學生，記錄其學習軌跡——何時投入、何時迷失、同儕互動如何促成或阻礙理解。</p>
+    <p class="doc-p">③ 事後協議會：議課。與台灣常見樣態的最大差異在於焦點與倫理：</p>
+    <ul class="doc-ul">
+      <li>討論的單位是「學生的學習事實」——「第三組的某位學生在第12分鐘為什麼放棄了？」而不是「老師這裡應該怎麼教」；</li>
+      <li>授課者不是被評鑑的對象，而是為全體提供研究素材的貢獻者（因此日本教師常說「開放課堂是給同僚的禮物」）；</li>
+      <li>外部專家（大學研究者、指導主事）的角色是「共學者」而非裁判。</li>
+    </ul>
+    <h3>2.3　制度如何保障它日常化</h3>
+    <p class="doc-p">授業研究能穩定運轉，靠的是一組制度配套：</p>
+    <ul class="doc-ul">
+      <li><b>校內研修</b>：每校每年設定一個全校研究主題，授業研究循環圍繞它展開，排入年度行事曆，不是額外活動；</li>
+      <li><b>研究部組織</b>：附屬校依各科設研究部（如算數部、國語部、社會部），日常共備即在部內進行；</li>
+      <li><b>研究發表會</b>：附屬校與研究指定校定期對外公開——公開性本身就是品質機制；</li>
+      <li><b>行政體系支撐</b>：教育委員會的「研究指定校」制度、指導主事的入校支援、教育中心的研修課程；</li>
+      <li><b>時間</b>：日本學校把共備與協議會排進正式勤務時間。但工作方式改革（教師減負）正在壓縮這個空間——「授業研究會不會成為減負的犧牲品」是當前日本教育界的真實張力，適合在座談中提問。</li>
+    </ul>
+    <h3>2.4　與台灣「公開授課／觀議課」的對照</h3>
+    <p class="doc-p">台灣課綱已要求校長及每位教師每學年公開授課一次，形式上已有「全民版授業研究」。差異在：</p>
+    <table class="doc-table">
+      <thead><tr><th>面向</th><th>日本授業研究</th><th>台灣常見樣態</th></tr></thead>
+      <tbody>
+        <tr><td>起點</td><td>教材研究（數週的共同備課）</td><td>常從「教學觀察表」出發，備課歷程較短</td></tr>
+        <tr><td>觀察焦點</td><td>學生的學習事實</td><td>制度文件已轉向學生學習，實務上仍易滑回教師表現</td></tr>
+        <tr><td>議課文化</td><td>描述事實→共同詮釋→回到教材</td><td>易流於「優點＋建議」的評點式回饋</td></tr>
+        <tr><td>定位</td><td>教師文化與研究活動</td><td>仍帶有考核與規定色彩</td></tr>
+        <tr><td>循環性</td><td>同一主題多年反覆研究</td><td>常為一次性活動</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box"><b>💡 觀課練習建議｜</b>觀課時可試著做一次「日式觀課」：選定一組學生，整堂課只記錄他們的學習軌跡（發言、筆記、表情、與同儕的互動），不看教師。這份紀錄可作為輔導團增能模組的第一手素材。</div>
+  </div>
+
+  <div class="doc-section" id="s3">
+    <h2><span class="mark">三</span>佐藤學與學習共同體</h2>
+    <h3>3.1　定位：不是教學法，是學校改革的哲學</h3>
+    <p class="doc-p">佐藤學（1951–），東京大學名譽教授，課程與教師研究學者。他在1990年代提出「學習共同體」構想：學校應成為「學生相互學習、教師作為專家相互學習、家長與社區參與並相互學習」的公共空間。1998年與大瀨敏昭校長共同創設濱之鄉小學校作為第一所前導學校——開校即以學習共同體為全校設計，此後透過學校網絡（而非政府政策）擴散，日本國內數以千計學校參與，並傳播至韓國、中國、台灣、印尼、越南、泰國等地。</p>
+    <p class="doc-p">與授業研究的關係：學習共同體把授業研究當作學校改革的核心引擎，並賦予明確主張：全員每年至少一次公開課（把授業研究從「代表選手的表演」變成「全員的日常」）、協議會只談學生學習事實、不評指導案優劣。可以說，學習共同體是對傳統授業研究的一次「再定義」：從研究「怎麼教得更好」轉向研究「學習在哪裡發生、在哪裡停止」。</p>
+    <h3>3.2　三個哲學支柱</h3>
+    <ul class="doc-ul">
+      <li><b>公共性</b>：教室的門是打開的。教師不再私有化自己的課堂，學校不再是封閉機構；「一個都不能少」——保障每一個孩子的學習權；</li>
+      <li><b>民主主義</b>：取杜威「associated living」之意——學校裡每個人（學生、教師、家長）都是主角，透過對話共同生活。落實在課堂就是：不放棄任何一個孩子的發言權與被聆聽權；</li>
+      <li><b>卓越性</b>：容易被誤解的一柱。學習共同體不是「快樂學習、降低要求」，而是永遠追求最高品質的學習——教材要有挑戰性，課堂要有「伸展跳躍」。佐藤學批評日本（與東亞）課堂長期停留在「勉強」（被動苦讀）而非「学び」（意義建構的學習）。</li>
+    </ul>
+    <h3>3.3　課堂的具體樣態（觀課辨識指南）</h3>
+    <ul class="doc-ul">
+      <li><b>ㄇ字型座位</b>：全班討論時桌椅排成ㄇ字，讓學生彼此看見、對話直接在學生之間發生，教師退到「串聯者」位置；</li>
+      <li><b>男女混合四人小組</b>：協同學習的基本單位。四人是「能產生多聲交響又不會有人隱身」的規模；低年級採兩人配對；</li>
+      <li><b>聆聽優先於發表</b>：這是與台灣「發表熱鬧」課堂最大的分野。佐藤學主張先建立「互相聆聽的關係」——包括教師自己成為最好的聆聽者。課堂安靜、語速放慢、輕聲細語反而是高品質學習的表徵；觀課時若發現課堂異常安靜卻人人專注，可能正在看一間成熟的學習共同體教室；</li>
+      <li><b>伸展跳躍的課題</b>：每堂課除基礎共有課題外，設一個「墊腳也搆不太到」的挑戰題，逼出小組內的求助與互教。佐藤學的邏輯：程度低的孩子在挑戰題中因「不得不問」而學得最多；「會的教不會的」反而是假協同；</li>
+      <li><b>教師的三個動作</b>：聆聽、串聯（把A的發言接到B的想法、接回教材）、返回（討論漂走時帶回文本與課題）。觀課時可以專門記錄教師的「串聯語」。</li>
+    </ul>
+    <h3>3.4　學校層面的配套</h3>
+    <ul class="doc-ul">
+      <li><b>全員公開課</b>：每位教師每年至少開放課堂一次，含校長；</li>
+      <li><b>同僚性</b>：以課堂研究建教師專業社群，取代行政科層式的管理關係；</li>
+      <li><b>學習參加</b>：家長不只是參觀者，而是進入課堂協助學習的參與者；</li>
+      <li><b>精簡校務</b>：大幅刪減會議與行事，把時間還給授業研究——「改革不是加法，是減法」。</li>
+    </ul>
+    <h3>3.5　台灣脈絡：回訪成分居多</h3>
+    <p class="doc-p">2012年《學習的革命》中譯出版，佐藤學多次來台演講，多個縣市曾大規模試辦；學界亦有系統性的推動計畫。多數團員對ㄇ字型、四人小組並不陌生。因此本主題的功課不是「認識學習共同體」，而是三個更進階的問題：十餘年後，它在日本本土的現況如何？學習共同體始終是民間學校網絡運動，不是文部科學省政策，在GIGA的官方路線強勢展開後，兩者是互補還是張力？台灣的移植丟失了什麼？常見診斷是：學了ㄇ字型與小組（形式），較少學到教材研究的深度與「聆聽的文化」（靈魂）——這與授業研究的國際移植困境同構。</p>
+    <h3>3.6　佐藤學對 ICT／GIGA 的批判——最具價值的一條探究線</h3>
+    <p class="doc-p">佐藤學在相關論著中，對GIGA式數位化提出系統批判，要點：</p>
+    <ul class="doc-ul">
+      <li>「個別最適化」若操作成「每個孩子對著螢幕做AI派發的習題」，本質是孤立的程序性學習，與協同的、意義建構的「学び」背道而馳；</li>
+      <li>教育科技產業的市場邏輯正在塑形教育政策議程；</li>
+      <li>螢幕中介的溝通削弱「聆聽彼此」的身體性基礎——而那正是學習共同體的地基。</li>
+    </ul>
+    <div class="tip-box"><b>💡 貫穿全程的橫向探究題｜</b>「在數位工具大量進入課堂之後，貴校做了哪些刻意的設計，來保護學生之間互相聆聽、面對面對話的品質？」——建議每所學校都問一次，回國後即可整理成考察報告中最有分量的一章。</div>
+  </div>
+
+  <div class="doc-section" id="s4">
+    <h2><span class="mark">四</span>知識構成型拼圖法</h2>
+    <h3>4.1　源流：認知科學進入課堂</h3>
+    <p class="doc-p">三宅なほみ（1949–2015）是日本學習科學的開拓者，其1986年「建設性交互作用」研究證明：兩人協作解題時，理解的深化來自「說明自己想法」與「聆聽他人視角」的往復——人在向別人解釋時，才真正整理並建構了自己的理解。2008年她主持東京大學CoREF，將此理論轉化為可讓一般教師操作的課堂設計框架，即知識構成型拼圖法。</p>
+    <h3>4.2　五步驟設計（含課堂實例）</h3>
+    <table class="doc-table">
+      <thead><tr><th>步驟</th><th>內容</th><th>設計意圖</th></tr></thead>
+      <tbody>
+        <tr><td>① 自己的想法</td><td>提示本課主課題，每人先獨自寫下自己的初步答案</td><td>建立個人基準點——之後用來對照學習前後的成長</td></tr>
+        <tr><td>② 專家活動</td><td>全班分成A、B、C三種資料組，各組研讀一份部分資料，弄懂到「能向別人說明」的程度</td><td>每份資料都只是拼圖的一片，單獨任何一片都不足以回答主課題</td></tr>
+        <tr><td>③ 拼圖活動</td><td>新分組：每組由A、B、C各一人組成，輪流說明自己那片資料，拼出主課題的答案</td><td>每個人都是自己那片的唯一專家——結構性地保證沒有人能搭便車</td></tr>
+        <tr><td>④ 交叉發表</td><td>各拼圖組向全班發表答案，比較各組異同</td><td>發現「同樣的資料可以拼出不同的答案」，理解的多樣性本身成為教材</td></tr>
+        <tr><td>⑤ 個人再回答</td><td>回到個人，再次獨自回答主課題</td><td>評的不是「小組產出」，而是每一個人理解的變化（①與⑤的落差即學習證據）</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">實例（國中理科）：主課題「為什麼冬天窗戶內側會結露？」——A組資料：飽和水蒸氣；B組資料：熱傳導與溫度差；C組資料：日常生活中的凝結現象。任何一份資料都答不完整，三片拼起來才成立。</p>
+    <h3>4.3　與原版 Jigsaw 的差異</h3>
+    <p class="doc-p">Aronson（1978）的原版拼圖法目標是改善群際關係與合作（美國種族融合脈絡）；知識構成型的目標是知識的深度建構——所以加上了①⑤的個人前後測設計、「單片資料皆不足」的教材結構，以及「預想學生說明內容」的教師備課要求。座談中使用「知識構成型」全稱，能顯示對此差異的理解。</p>
+    <h3>4.4　為什麼重要：三個延伸對話方向</h3>
+    <ul class="doc-ul">
+      <li><b>以對話為證據的評量</b>：透過錄音／錄影學生小組對話，分析理解如何建構，是「主體的、對話的、深度的學習」如何被評量的最前沿答案，直指素養評量的痛點；可延伸探討：一人一機環境如何用來收集與分析學習對話證據（學習分析的質性路線）？</li>
+      <li><b>與地方行政體系結合的規模化案例</b>：部分縣市教委與大學合作，推動教師寫作教材、跨校共享、研修認證一條龍的協同學習專案——可作為輔導團增能模組設計的參考模型；</li>
+      <li><b>與授業研究的合流</b>：這套方法把授業研究「往前後延伸」——事前預想學生對話、課中收集對話證據、事後用證據議課，等於給傳統授業研究裝上學習科學的分析引擎。</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s5">
+    <h2><span class="mark">五</span>制度支撐：日本教師研修體系速覽</h2>
+    <ul class="doc-ul">
+      <li><b>法定研修體系</b>：初任者研修（第一年）→ 中堅教諭等資質向上研修（約十年資歷）→ 各種職能研修；由都道府縣、政令市教育委員會與教育中心執行；</li>
+      <li><b>2022年大轉向</b>：廢除實施十餘年、飽受批評的教師執照更新制，轉向「新的教師學習樣貌」——研修履歷記錄＋校長與教師的對話式研修設計。方向：從「防呆式強制換照」轉向「自主的、個別最適的專業成長」。其論述結構與學生端的「個別最適な学び」完全同構，值得比較教育的眼光審視；</li>
+      <li><b>教職大學院</b>：專業碩士層級的教師領袖培育，與大學附屬學校構成「研究—實踐—師培」三角；</li>
+      <li><b>現實張力</b>：教師過勞（精神疾患休職突破七千人）與工作方式改革的減負壓力，正在擠壓授業研究與校內研修的時間。「品質文化」與「教師可持續性」如何兩全，是值得每一所參訪學校都提問的真問題。</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s6">
+    <h2><span class="mark">六</span>三者對照總表</h2>
+    <table class="doc-table">
+      <thead><tr><th>項目</th><th>授業研究</th><th>學習共同體</th><th>知識構成型拼圖法</th></tr></thead>
+      <tbody>
+        <tr><td>本質</td><td>教師共同研究課堂的方法與制度</td><td>學校改革的哲學與願景</td><td>協同學習的課堂設計框架</td></tr>
+        <tr><td>源流</td><td>明治期師範教育（1870s–）</td><td>佐藤學，1990s；濱之鄉小1998</td><td>三宅なほみ／CoREF，2008</td></tr>
+        <tr><td>理論根源</td><td>教師實踐知識、教材研究傳統</td><td>杜威（民主主義）、維高斯基（協同中的發展）</td><td>認知科學／學習科學</td></tr>
+        <tr><td>推動主體</td><td>學校日常文化＋教委研究指定</td><td>民間學校網絡（非政府政策）</td><td>大學×地方教委合作</td></tr>
+        <tr><td>課堂可見特徵</td><td>指導案、板書計畫、觀課者滿場、事後協議會</td><td>ㄇ字型、四人小組、輕聲、跳躍課題</td><td>五步驟、三種專家資料、前後個人作答</td></tr>
+        <tr><td>對ICT的態度</td><td>中性偏審慎（工具論）</td><td>批判（佐藤學公開質疑GIGA路線）</td><td>積極整合（用數位工具收集對話證據）</td></tr>
+        <tr><td>台灣對應物</td><td>公開授課／觀議課、共備社群</td><td>學習共同體運動（2012起）</td><td>分組合作學習、拼圖法（多為Aronson原版）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s7">
+    <h2><span class="mark">七</span>現場觀察建議與提問方向</h2>
+    <ul class="q-list">
+      <li>授業研究三段循環如何排進年曆？事前研究實際花多少小時、在什麼時段？</li>
+      <li>如何判斷「哪個教學環節用數位會強化、哪個會稀釋」？可否舉一個「決定不用」的具體例子？</li>
+      <li>作為授業研究文化的原生地，國際移植中最常丟失、且不可移植的核心是什麼？</li>
+      <li>一人一機如何用於收集學習對話證據？學習分析有沒有質性路線？「主體的、對話的、深度的學習」如何被評量？</li>
+      <li>縣級行政協作模式（教委×大學合作）可移植到台灣輔導團體系的關鍵條件為何？</li>
+      <li>實習教師如何被帶入授業研究文化？「一人一機」進入指導案後，「預想的學生反應」欄位怎麼寫？</li>
+      <li>階層式研修模式如何避免層層稀釋？工作方式改革之下，校內研修時間如何被保護？</li>
+      <li>通用一題：在數位工具大量進入課堂之後，貴校做了哪些刻意設計來保護學生之間互相聆聽、面對面對話的品質？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s8">
+    <h2><span class="mark">八</span>關鍵詞三語對照表</h2>
+    <table class="kw-table">
+      <thead><tr><th>中文</th><th>日文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>授業研究</td><td>授業研究</td><td>Lesson Study</td></tr>
+        <tr><td>學習指導案</td><td>学習指導案</td><td>Lesson plan</td></tr>
+        <tr><td>研究授業（公開課）</td><td>研究授業</td><td>Research lesson</td></tr>
+        <tr><td>事後協議會（議課）</td><td>事後協議会・検討会</td><td>Post-lesson discussion</td></tr>
+        <tr><td>校內研修</td><td>校内研修</td><td>School-based in-service training</td></tr>
+        <tr><td>板書計畫</td><td>板書計画</td><td>Board-writing plan</td></tr>
+        <tr><td>學習共同體</td><td>学びの共同体</td><td>School as Learning Community</td></tr>
+        <tr><td>協同學習</td><td>協同的学び</td><td>Collaborative learning</td></tr>
+        <tr><td>互相聆聽的關係</td><td>聴き合う関係</td><td>Reciprocal listening relations</td></tr>
+        <tr><td>伸展跳躍的課題</td><td>ジャンプの課題</td><td>Jump task / stretch task</td></tr>
+        <tr><td>ㄇ字型座位</td><td>コの字型</td><td>U-shaped seating</td></tr>
+        <tr><td>同僚性</td><td>同僚性</td><td>Collegiality</td></tr>
+        <tr><td>知識構成型拼圖法</td><td>知識構成型ジグソー法</td><td>Knowledge-Constructive Jigsaw</td></tr>
+        <tr><td>專家活動</td><td>エキスパート活動</td><td>Expert activity</td></tr>
+        <tr><td>交叉發表</td><td>クロストーク</td><td>Cross talk</td></tr>
+        <tr><td>建設性交互作用</td><td>建設的相互作用</td><td>Constructive interaction</td></tr>
+        <tr><td>主體的、對話的深度學習</td><td>主体的・対話的で深い学び</td><td>Proactive, interactive, and deep learning</td></tr>
+        <tr><td>教師執照更新制（已廢止）</td><td>教員免許更新制</td><td>Teacher license renewal system</td></tr>
+        <tr><td>研修履歷</td><td>研修履歴</td><td>Professional development record</td></tr>
+        <tr><td>教職大學院</td><td>教職大学院</td><td>Professional graduate school for teacher education</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s9">
+    <h2><span class="mark">九</span>延伸閱讀資源</h2>
+    <h3>必讀文獻</h3>
+    <ul class="doc-ul compact">
+      <li>佐藤學（黃郁倫譯）《學習的革命》——第一部哲學論述與課堂技術章節</li>
+      <li>知識構成型拼圖法教材範例一份（網路公開資源）</li>
+    </ul>
+    <h3>選讀文獻</h3>
+    <ul class="doc-ul compact">
+      <li>佐藤學（黃郁倫譯）《學習共同體：構想與實踐》</li>
+      <li>佐藤學《第四次產業革命與教育的未來》——ICT批判的原典</li>
+      <li>Stigler, J. &amp; Hiebert, J. (1999). The Teaching Gap. Free Press.——Lesson Study全球化的起點</li>
+      <li>Catherine Lewis 關於 Lesson Study 的研究綜述</li>
+      <li>台灣學界「學習領導下的學習共同體」相關計畫成果——台灣本土實踐的系統性紀錄</li>
+    </ul>
+    <h3>建議蒐集的現場一手資料</h3>
+    <ul class="doc-ul compact">
+      <li>學習指導案（含板書計畫）樣本；</li>
+      <li>校內研修年度計畫表；</li>
+      <li>協議會紀錄格式／觀課紀錄單；</li>
+      <li>知識構成型拼圖法系列教材與研修手冊。</li>
+    </ul>
+    <p class="note">備註：引用之政策年代與制度內容以撰寫時可查證之公開資料為準，日方最新動態建議出發前一個月更新確認。</p>
+  </div>
+
+  <div class="docnav-btns">
+    <a href="t3.html">← 上一冊：主題三・學校本位學生支持系統</a>
+    <a href="t5.html">下一冊：主題五・地方教育治理與政策推動機制 →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>出訪前讀書會閱讀手冊｜主題四・授業研究與教師專業學習社群</p></div></footer>
+
+</body>
+</html>

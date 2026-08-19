@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主題二｜探究導向與跨域課程設計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F1E9DA; --washi-deep:#E9DFC9; --sumi:#242019; --sumi-soft:#4A443B;
+  --indigo:#1F3A52; --indigo-deep:#152A3D; --vermilion:#A8452A; --vermilion-deep:#8B3821;
+  --gold:#B08D4F; --gold-soft:#D9C48F; --moss:#5B6B4C; --line:#D6C8A8;
+  --serif-jp:'Shippori Mincho','Zen Old Mincho',serif;
+  --serif-zh:'Noto Serif TC',serif; --sans-zh:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--washi); color:var(--sumi); font-family:var(--sans-zh); line-height:1.8;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+:focus-visible{outline:2px solid var(--vermilion); outline-offset:3px;}
+
+.topbar{position:sticky; top:0; z-index:50; background:rgba(241,233,218,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:var(--serif-jp); font-weight:700; letter-spacing:.03em; font-size:1rem; color:var(--indigo-deep);}
+.topnav{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
+.topnav a{font-family:var(--sans-zh); font-size:.82rem; font-weight:500; border:1px solid transparent; color:var(--sumi-soft); padding:7px 12px; border-radius:3px; transition:all .2s ease;}
+.topnav a:hover{color:var(--indigo-deep); border-color:var(--line);}
+.topnav a.active{background:var(--indigo-deep); color:var(--washi); border-color:var(--indigo-deep);}
+
+.doc-hero{background:var(--indigo-deep); color:var(--washi); padding:50px 0 40px;}
+.back-btn{display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid rgba(241,233,218,.35); color:var(--washi); padding:8px 16px; border-radius:2px; font-size:.8rem; margin-bottom:24px;}
+.back-btn:hover{background:rgba(241,233,218,.1);}
+.doc-hero-top{display:flex; align-items:center; gap:18px; margin-bottom:14px;}
+.doc-num{width:54px; height:54px; border-radius:50%; border:1.5px solid var(--gold-soft); color:var(--gold-soft); font-family:var(--serif-jp); font-weight:700; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-eyebrow{font-size:.75rem; letter-spacing:.2em; color:var(--gold-soft); font-weight:600;}
+.doc-hero h1{font-family:var(--serif-jp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; margin:6px 0 8px;}
+.doc-hero .tag{font-family:var(--serif-zh); color:#CBD8E2; font-size:.98rem; max-width:66ch;}
+.doc-hero .scope{display:inline-block; margin-top:16px; font-size:.78rem; color:var(--gold-soft); border:1px solid rgba(217,196,143,.4); padding:5px 12px; border-radius:2px;}
+
+.doc-toc{position:sticky; top:57px; z-index:40; background:var(--washi-deep); border-bottom:1px solid var(--line); overflow-x:auto;}
+.doc-toc-inner{max-width:900px; margin:0 auto; padding:0 28px; display:flex; gap:4px; white-space:nowrap;}
+.doc-toc a{font-size:.8rem; color:var(--sumi-soft); padding:12px 12px; border-bottom:2px solid transparent;}
+.doc-toc a:hover{color:var(--indigo-deep);}
+
+.doc-body{padding:44px 0 30px;}
+.doc-section{padding:36px 0; border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-section h2{font-family:var(--serif-jp); font-size:1.35rem; font-weight:700; color:var(--indigo-deep); margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+.doc-section h2 .mark{color:var(--vermilion); font-size:1rem;}
+.doc-section h3{font-family:var(--serif-jp); font-size:1.05rem; font-weight:700; color:var(--vermilion-deep); margin:26px 0 10px;}
+.doc-p{font-family:var(--serif-zh); color:var(--sumi-soft); margin-bottom:14px; max-width:74ch; font-size:.98rem;}
+.doc-ul{margin:8px 0 18px 22px; color:var(--sumi-soft); font-size:.94rem;}
+.doc-ul li{margin-bottom:8px;}
+.doc-ul.compact li{margin-bottom:4px;}
+
+.lead-text{font-family:var(--serif-zh); font-size:1.03rem; color:var(--sumi); padding:22px 26px; background:#FBF7EE; border-left:3px solid var(--vermilion); border-radius:0 4px 4px 0; margin-bottom:10px;}
+.tip-box{background:rgba(91,107,76,.08); border:1px dashed var(--moss); border-radius:4px; padding:16px 20px; font-size:.9rem; color:#3E4A34; margin:20px 0;}
+.tip-box b{color:var(--moss); font-family:var(--serif-jp);}
+
+.timeline{position:relative; padding-left:26px; margin:10px 0;}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1.5px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:20px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); border:2px solid var(--washi); box-shadow:0 0 0 1.5px var(--vermilion);}
+.tl-time{font-family:var(--serif-jp); font-weight:700; color:var(--indigo-deep); font-size:.9rem; margin-bottom:2px;}
+.tl-event{font-size:.9rem; color:var(--sumi-soft);}
+
+table.doc-table{width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0 22px;}
+table.doc-table th{background:var(--indigo-deep); color:var(--washi); padding:10px 14px; text-align:left; font-family:var(--serif-jp); font-weight:600; font-size:.78rem;}
+table.doc-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--sumi-soft); vertical-align:top;}
+table.doc-table tr:nth-child(even) td{background:#F8F2E3;}
+table.doc-table td:first-child{font-weight:600; color:var(--sumi);}
+
+.q-list{list-style:none; margin-top:8px;}
+.q-list li{position:relative; padding:13px 0 13px 34px; border-bottom:1px solid var(--line); font-size:.93rem; color:var(--sumi-soft); font-family:var(--serif-zh);}
+.q-list li::before{content:"問"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:var(--vermilion); color:var(--washi); font-size:.65rem; font-family:var(--serif-jp); display:flex; align-items:center; justify-content:center;}
+
+.kw-table{width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px;}
+.kw-table th{text-align:left; padding:9px 14px; font-family:var(--serif-jp); font-size:.76rem; color:var(--gold); border-bottom:2px solid var(--gold);}
+.kw-table td{padding:9px 14px; border-bottom:1px solid var(--line);}
+.kw-table td:nth-child(1){font-weight:600; color:var(--sumi);}
+.kw-table td:nth-child(2){color:var(--vermilion-deep); font-family:var(--serif-jp);}
+.kw-table td:nth-child(3){color:var(--sumi-soft); font-style:italic;}
+
+.note{font-size:.82rem; color:#8C8578; margin-top:26px; border-top:1px dashed var(--line); padding-top:16px;}
+
+.docnav-btns{display:flex; justify-content:space-between; gap:14px; padding:30px 0 60px; flex-wrap:wrap;}
+.docnav-btns a{font-size:.85rem; color:var(--indigo-deep); border:1px solid var(--line); padding:10px 18px; border-radius:2px; background:#FBF7EE;}
+.docnav-btns a:hover{border-color:var(--gold);}
+
+footer{background:var(--sumi); color:var(--washi-deep); padding:36px 0 26px; text-align:center;}
+footer p{font-size:.76rem; color:#8C8578;}
+
+@media (max-width:640px){.topnav{display:none;} .doc-hero{padding:40px 0 30px;}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">115年度國民教育中央輔導團日本出國考察</div>
+    <nav class="topnav">
+      <a href="index.html">總覽</a>
+      <a href="t1.html">主題一</a>
+      <a href="t2.html" class="active">主題二</a>
+      <a href="t3.html">主題三</a>
+      <a href="t4.html">主題四</a>
+      <a href="t5.html">主題五</a>
+      <a href="etiquette.html">禮儀手冊</a>
+    </nav>
+  </div>
+</div>
+
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-btn" href="index.html">← 返回六冊總覽</a>
+    <div class="doc-hero-top">
+      <div class="doc-num">二</div>
+      <div>
+        <div class="doc-eyebrow">對應主題：探究導向與跨域課程設計</div>
+        <h1>探究導向與跨域課程設計</h1>
+      </div>
+    </div>
+    <p class="tag">從「總合學習時間」到「總合探究時間」：日本探究式課程的制度與實踐</p>
+  </div>
+</section>
+
+<nav class="doc-toc">
+  <div class="doc-toc-inner">
+    <a href="#intro">導言</a>
+    <a href="#s1">一・時間軸</a>
+    <a href="#s2">二・理論基礎</a>
+    <a href="#s3">三・制度全貌</a>
+    <a href="#s4">四・跨域與數位</a>
+    <a href="#s5">五・拼圖法案例</a>
+    <a href="#s6">六・國際協作</a>
+    <a href="#s7">七・台日對照</a>
+    <a href="#s8">八・觀察提問</a>
+    <a href="#s9">九・關鍵詞</a>
+    <a href="#s10">十・延伸閱讀</a>
+  </div>
+</nav>
+
+<main class="wrap doc-body">
+
+  <div class="doc-section" id="intro">
+    <h2><span class="mark">★</span>導言</h2>
+    <div class="lead-text">日本的探究導向課程並非附加活動，而是教育課程中一個具有正式節數、正式名稱、正式評量方式的領域——「總合學習時間」（小學、中學）與「總合探究時間」（高中）。這個領域自2000年起實施至今已逾二十年，並在2017–2018年學習指導要領修訂中，與「主動、對話、深度學習」的教學理念、「個別最適」×「協働」雙軸政策緊密結合，形成一套完整的探究課程制度。</div>
+    <p class="doc-p">本手冊整理這套制度的理論基礎、演進歷程與現場實踐樣態，並納入數位科技與跨國協作如何被整合進探究課程設計之中，作為現場觀課與跨域課程規劃的參考依據。</p>
+    <div class="tip-box"><b>💡 與其他主題的關聯｜</b>本主題與主題一（數位學習與GIGA School）、主題四（授業研究與教師專業學習社群）高度互涉：知識構成型拼圖法（詳見主題四手冊）是探究式協同課堂設計的具體範例；AI適性教材釋放的課堂時間（主題一），政策論述上明文轉投探究學習。建議三個主題互相對照閱讀。</div>
+  </div>
+
+  <div class="doc-section" id="s1">
+    <h2><span class="mark">一</span>政策發展時間軸一覽</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">2000</div><div class="tl-event">「總合學習時間」（総合的な学習の時間）自小學、中學、高中全面段階實施，教育課程首度出現跨領域、探究式的正式時段</div></div>
+      <div class="tl-item"><div class="tl-time">2008–2009</div><div class="tl-event">學習指導要領修訂，總合學習時間節數微幅調整，明確化「探究過程」（課題設定→資訊蒐集→整理分析→總結表達）</div></div>
+      <div class="tl-item"><div class="tl-time">2014.12</div><div class="tl-event">中央教育審議會啟動新一輪學習指導要領修訂審議</div></div>
+      <div class="tl-item"><div class="tl-time">2016.12</div><div class="tl-event">中央教育審議會答申，提出高中階段應強化「探究」特質，為「總合學習時間」更名鋪路</div></div>
+      <div class="tl-item"><div class="tl-time">2017.3</div><div class="tl-event">小學、中學新學習指導要領公布：確立「知識及技能」「思考力・判斷力・表現力」「學習向學力・人性等」三支柱＋「主動、對話、深度學習」教學理念</div></div>
+      <div class="tl-item"><div class="tl-time">2018.3</div><div class="tl-event">高中新學習指導要領公布：「總合學習時間」正式更名為「總合探究時間」，並新設「古典探究」「日本史探究」「世界史探究」「地理探究」「理數探究」等探究型科目</div></div>
+      <div class="tl-item"><div class="tl-time">2021.1</div><div class="tl-event">中央教育審議會《令和的日本型學校教育》答申：「個別最適的學習」×「協働的學習」雙軸定調，銜接數位工具與探究學習的整合方向</div></div>
+      <div class="tl-item"><div class="tl-time">2022</div><div class="tl-event">高中「總合探究時間」正式全面實施</div></div>
+      <div class="tl-item"><div class="tl-time">2025.9</div><div class="tl-event">文部科學省教育課程企劃特別部會發布《論點整理》，啟動下一輪學習指導要領修訂討論，聚焦跨學科整合與學校本位課程開發；「學習者用數位教科書」推進工作小組審議彙整發布</div></div>
+      <div class="tl-item"><div class="tl-time">2026.6</div><div class="tl-event">學校教育法等修正案國會通過（成立），數位教科書取得與紙本同等正式教科書地位；預定2027.4施行、2030年度起隨新課綱進入課堂</div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="s2">
+    <h2><span class="mark">二</span>課程理論基礎：三支柱與主動・對話・深度學習</h2>
+    <h3>2.1　資質・能力三支柱（2017年學習指導要領修訂核心）</h3>
+    <p class="doc-p">2017年中央教育審議會答申系統性提出「資質・能力」三支柱架構，是現行學習指導要領的理論基礎，也是理解日本探究導向課程設計政策源頭的關鍵：</p>
+    <table class="doc-table">
+      <thead><tr><th>支柱</th><th>內涵</th></tr></thead>
+      <tbody>
+        <tr><td>知識及技能</td><td>習得扎實的知識與技能，理解其意義與相互關聯</td></tr>
+        <tr><td>思考力・判斷力・表現力等</td><td>運用習得的知識技能，因應未知情境進行思考、判斷、表現</td></tr>
+        <tr><td>學習向學力・人性等</td><td>以自身學習與人生為目標，具備學習動機並涵養人性、品格</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">此三支柱架構並非只適用於單一科目，而是貫穿所有教科與領域的共同語言，也是「總合學習時間」設計課程目標時所依循的框架。</p>
+    <h3>2.2　「主動、對話、深度學習」（主体的・対話的で深い学び）</h3>
+    <p class="doc-p">與三支柱並列的教學理念，強調三種學習品質必須同時發生：學生主動設定學習目標與方向（主動）、透過與他人及文本的對話深化理解（對話）、將習得的知識連結、運用、重組，形成新的理解（深度）。這套理念在「總合學習時間」中體現得最為直接——探究過程本身就是「主動提出課題、與他人及資料對話、統整產出新理解」的完整循環，因此總合學習時間常被視為三支柱與主動對話深度學習理念在課程層次的具體化場域。</p>
+    <h3>2.3　與令和答申雙軸的銜接</h3>
+    <p class="doc-p">2021年《令和的日本型學校教育》答申提出「個別最適的學習」×「協働的學習」雙軸，其中「個別最適的學習」下再分「指導的個別化」與「學習的個性化」兩層，後者明文定義為「依興趣關心開展探究」——這使總合學習時間與GIGA School的數位工具政策產生直接連結：學生運用一人一機進行資料檢索、數據分析、成果創作，是探究課程數位化的具體樣態。</p>
+  </div>
+
+  <div class="doc-section" id="s3">
+    <h2><span class="mark">三</span>總合學習時間／總合探究時間：制度全貌</h2>
+    <h3>3.1　制度沿革與定位</h3>
+    <p class="doc-p">總合學習時間自2000年起在小學、中學、高中、中等教育學校、特別支援學校全面段階實施，是教育課程中與各學科並列的正式時間種別，各校可依在地脈絡自訂具體名稱與主題。其核心設計邏輯是：因應快速變動的社會，透過跨領域、綜合性、探究式學習，引導學生從真實生活與社會中發現問題，自主蒐集資訊、整理分析並表達成果，培養問題解決、思考判斷及反思自身生涯與生活方式的資質與能力。</p>
+    <h3>3.2　高中階段更名為「總合探究時間」：制度上的分水嶺</h3>
+    <p class="doc-p">2018年公布的高中學習指導要領，將高中階段的「總合學習時間」正式更名為「總合探究時間」，並於2022年度全面實施。更名並非文字調整，而是明確賦予三個特質：</p>
+    <ul class="doc-ul">
+      <li><b>自我課題</b>：探究的主題與學生自身的存在方式、生涯規劃產生深刻連結（自己課題）；</li>
+      <li><b>運用</b>：學生能自主掌握探究的完整歷程並持續推進（運用）；</li>
+      <li><b>社會參與</b>：運用探究所得的知識見解，嘗試參與社會（社会参画）。</li>
+    </ul>
+    <p class="doc-p">小學、中學階段則維持「總合學習時間」名稱不變，但學習指導要領同樣要求朝探究式學習深化。換言之，日本的探究課程設計呈現「小中階段打基礎、高中階段強化自我課題與社會參與」的縱向銜接邏輯。</p>
+    <p class="doc-p">與特別活動的關係值得特別注意：兩者皆要求學生運用各科所學知能，自主投入現實課題的解決，但特別活動的本質在「實踐」（將討論結果付諸行動、應用於班級與生活情境），總合探究時間的本質在「探究」（深入探究事物本質）——兩者相輔相成而非重疊，觀課時可留意學校如何區分兩個時段的設計邏輯。</p>
+    <h3>3.3　探究歷程的標準循環</h3>
+    <p class="doc-p">總合學習（探究）時間的教學設計依循一套標準循環，是觀課時判斷課程品質的重要依據：</p>
+    <table class="doc-table">
+      <thead><tr><th>階段</th><th>內容</th></tr></thead>
+      <tbody>
+        <tr><td>① 課題設定</td><td>從真實生活、社會議題中發現問題，形成可探究的課題</td></tr>
+        <tr><td>② 資訊蒐集</td><td>透過調查、訪談、文獻檢索、數據蒐集等方式取得資料</td></tr>
+        <tr><td>③ 整理・分析</td><td>將蒐集的資訊整理、分類、比較、分析，形成初步理解</td></tr>
+        <tr><td>④ 總結・表達</td><td>將探究成果整理為報告、發表、作品等形式，向他人表達</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">此循環並非一次性流程，而是要求學生反覆經歷，逐步深化探究品質——政策文件特別強調應以「年單位」的長期規劃，讓學生持續累積探究能力，而非單次活動式的體驗。</p>
+    <h3>3.4　現階段的課題與檢討方向</h3>
+    <p class="doc-p">文部科學省最新一輪的檢討彙整指出，總合學習・探究時間在推動上仍面臨若干結構性課題，這些課題也是本主題現場提問的良好切入點：</p>
+    <ul class="doc-ul">
+      <li><b>教師引導的適切性</b>：如何在「尊重學生自主」與「提供必要引導」之間拿捏，避免探究流於形式或漫無方向；</li>
+      <li><b>資訊運用能力的落差</b>：學生蒐集、判讀、分析資訊的能力參差，直接影響探究品質；</li>
+      <li><b>與地區、社會的合作深度</b>：探究課題若能連結真實的地方議題與社會資源，品質明顯提升，但校際合作深度落差很大；</li>
+      <li><b>評量方式的多元化</b>：如何評量無標準答案的探究歷程與成果，仍是各校持續摸索的課題。</li>
+    </ul>
+    <div class="tip-box"><b>💡 政策動向｜</b>文部科學省教育課程企劃特別部會於2025年9月發布最新一輪《論點整理》，討論焦點包含跨學科整合、探究式學習深化、學校本位課程開發，是下一輪學習指導要領修訂的前哨，建議出發前留意是否有最新進展。</div>
+  </div>
+
+  <div class="doc-section" id="s4">
+    <h2><span class="mark">四</span>跨域課程與數位科技的整合</h2>
+    <h3>4.1　學習者用數位教科書：從輔助工具到正式教科書</h3>
+    <p class="doc-p">文部科學省自2025年9月起推動「學習者用數位教科書」政策，目標是結合GIGA School一人一機環境，促進個別化與協同學習，內容涵蓋數位教科書制度設計、活用指南、課堂實踐案例與教師研修，並持續以實證研究評估其對學習成效與教學改善的影響。</p>
+    <p class="doc-p">2026年6月新法通過（成立）後，數位教科書首度取得與紙本教科書同等的正式教科書地位——這是跨域課程設計的重要基礎建設：當教材本身數位化、可連結多媒體與外部資料庫，跨學科的資料整合與探究素材取得將更為便利，也是觀察日本「數位x探究」整合程度的具體指標。</p>
+    <h3>4.2　觀課時的探究課程數位化辨識重點</h3>
+    <ul class="doc-ul">
+      <li>學生在探究歷程中，於哪些階段使用一人一機端末？（資訊蒐集？數據分析？成果創作與發表？）</li>
+      <li>數位教科書若已導入，是否被用於跨科目、跨單元的資料串接？或仍停留在單一科目的內容呈現？</li>
+      <li>學校是否運用學習儀表板或類似工具，追蹤學生探究歷程的長期進展（而非僅止於單次成果）？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s5">
+    <h2><span class="mark">五</span>實踐案例：協同探究的課堂設計框架</h2>
+    <p class="doc-p">知識構成型拼圖法（詳見主題四手冊）是日本課堂中具體可複製的協同探究設計框架，其核心邏輯與總合探究時間的四階段循環高度呼應：學生分持不同資料片段（對應「資訊蒐集」）、各自消化理解（對應「整理分析」）、透過拼圖式協作重組出對主課題的完整理解（對應「總結表達」）。這說明日本的探究課程設計並非只依賴總合探究時間這個獨立時段，同時也滲透進一般學科的課堂教學方法之中——觀課時建議不只關注貼著「總合探究」標籤的課堂，一般學科課堂中若出現專家資料分工、拼圖式重組的設計，同樣值得記錄。</p>
+    <div class="tip-box"><b>💡 與主題一的交叉驗證｜</b>AI適性教材導入後，單元教學節數減少、省下的時間轉投STEAM探究，是日本AI教材政策的標準敘事。觀課時建議實地驗證：省下的時間，是否真的被總合探究時間或類似的跨域課程吸收？或是被行政事務、其他學科的補課吸收？這是檢驗「AI 減負→探究增能」政策敘事是否落地的關鍵問題。</div>
+  </div>
+
+  <div class="doc-section" id="s6">
+    <h2><span class="mark">六</span>國際協作型探究案例</h2>
+    <h3>6.1　A³I：亞洲真實問題解決驅動AI教育計畫</h3>
+    <p class="doc-p">由山梨大學主導的區域教育合作計畫，以真實社會問題為驅動核心，結合人工智慧技術，帶領學生進行跨國、跨領域的探究式問題解決學習。計畫內容涵蓋參與國家、課程設計架構與學生成果案例，具體呈現探究導向與跨域課程設計如何與AI教育、國際協作結合——是觀察日本探究課程「從校內走向跨國」的重要實踐範例，可作為台灣規劃國際教育或跨國專題合作課程的參考模型。</p>
+    <h3>6.2　N-E.X.T. 高中教育改革構想</h3>
+    <p class="doc-p">文部科學省面向2040年提出的高中教育改革構想，重點包含專門高中功能強化、普通科特色化、多元學習機會保障，並推動探究、AI與數位轉型、跨領域及實踐性學習，強調學生主體性，以及高中與大學、產業、地方社會之間的協作，培育未來社會所需人才。此構想可視為總合探究時間精神在高中教育改革中的延伸與制度化。</p>
+  </div>
+
+  <div class="doc-section" id="s7">
+    <h2><span class="mark">七</span>台日對照速覽表</h2>
+    <table class="doc-table">
+      <thead><tr><th>面向</th><th>日本</th><th>台灣</th></tr></thead>
+      <tbody>
+        <tr><td>課程定位</td><td>總合學習時間／總合探究時間，教育課程正式時段，逾20年實施經驗</td><td>彈性學習課程／探究與實作（108課綱），實施時間相對較短</td></tr>
+        <tr><td>課程理論基礎</td><td>資質・能力三支柱＋主動對話深度學習</td><td>核心素養三面九項</td></tr>
+        <tr><td>高中階段特化</td><td>2018年更名為「總合探究時間」，明確自我課題、運用、社會參與三特質</td><td>探究與實作為必修科目，但制度定位與更名歷程不同</td></tr>
+        <tr><td>數位整合</td><td>數位教科書具正式教科書地位（2026年新法）＋一人一機環境</td><td>教材數位化程度不一，尚未有等同法律地位之全國制度</td></tr>
+        <tr><td>國際協作案例</td><td>A³I等大學主導的跨國探究計畫</td><td>多為個別學校自發之國際交流專案，制度化程度較低</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s8">
+    <h2><span class="mark">八</span>現場觀察建議與提問方向</h2>
+    <ul class="q-list">
+      <li>貴校總合學習（探究）時間的年間規劃如何設計？課題設定由學生自主提出，還是教師預先框定範圍？</li>
+      <li>探究歷程四階段（課題設定、資訊蒐集、整理分析、總結表達）在實務上如何分配時間？是否曾因某一階段耗時過長而壓縮其他階段？</li>
+      <li>如何評量沒有標準答案的探究成果？評量標準由誰制定、如何向學生說明？</li>
+      <li>高中「總合探究時間」更名後，教師的教學設計具體改變了什麼？與更名前相比，最大的差異是什麼？</li>
+      <li>數位教科書與一人一機環境，如何被用於跨學科的資料整合？可否舉一個具體的跨科目探究課例？</li>
+      <li>探究課題與地方社會、產業的連結程度如何？是否有固定合作的地方單位或企業？</li>
+      <li>AI適性教材省下的教學時間，是否確實轉投探究學習？可否提供具體的時數分配數據？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s9">
+    <h2><span class="mark">九</span>關鍵詞三語對照表</h2>
+    <table class="kw-table">
+      <thead><tr><th>中文</th><th>日文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>總合學習時間</td><td>総合的な学習の時間</td><td>Period for Integrated Studies</td></tr>
+        <tr><td>總合探究時間（高中）</td><td>総合的な探究の時間</td><td>Period for Inquiry-Based Cross-Disciplinary Study</td></tr>
+        <tr><td>資質・能力三支柱</td><td>資質・能力の三つの柱</td><td>Three pillars of competency</td></tr>
+        <tr><td>主動、對話、深度學習</td><td>主体的・対話的で深い学び</td><td>Proactive, interactive, and deep learning</td></tr>
+        <tr><td>課題設定</td><td>課題設定</td><td>Problem/topic setting</td></tr>
+        <tr><td>探究歷程</td><td>探究のプロセス</td><td>Inquiry process</td></tr>
+        <tr><td>自我課題</td><td>自己課題</td><td>Self-relevant topic</td></tr>
+        <tr><td>社會參與</td><td>社会参画</td><td>Social participation</td></tr>
+        <tr><td>跨學科整合</td><td>教科横断的な学び</td><td>Cross-disciplinary learning</td></tr>
+        <tr><td>課程管理</td><td>カリキュラム・マネジメント</td><td>Curriculum management</td></tr>
+        <tr><td>學習者用數位教科書</td><td>学習者用デジタル教科書</td><td>Digital textbooks for learners</td></tr>
+        <tr><td>個別最適化學習</td><td>個別最適な学び</td><td>Individually optimized learning</td></tr>
+        <tr><td>學習的個性化</td><td>学習の個性化</td><td>Personalized learning (by interest)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s10">
+    <h2><span class="mark">十</span>延伸閱讀資源</h2>
+    <h3>政策文件</h3>
+    <ul class="doc-ul compact">
+      <li>2017年中央教育審議會答申概要（三支柱、主動對話深度學習）</li>
+      <li>2021年中央教育審議會《令和的日本型學校教育》答申</li>
+      <li>文部科學省教育課程企劃特別部會《論點整理》（2025.9）</li>
+      <li>文部科學省《總合的な学習（探究）の時間に関する現状・課題と検討事項》</li>
+      <li>文部科學省「學習者用數位教科書」政策說明與2026年新法資料</li>
+    </ul>
+    <h3>案例資源</h3>
+    <ul class="doc-ul compact">
+      <li>A³I（亞洲真實問題解決驅動AI教育計畫）官方網站</li>
+      <li>N-E.X.T. 高中教育改革構想／文部科學省相關網頁</li>
+    </ul>
+    <h3>建議蒐集的現場一手資料</h3>
+    <ul class="doc-ul compact">
+      <li>學校總合學習（探究）時間的年間指導計畫表；</li>
+      <li>探究成果發表會的實際案例（海報、簡報或作品照片，徵得同意）；</li>
+      <li>跨學科課程設計的教師協作會議紀錄或課程地圖；</li>
+      <li>數位教科書於探究課程中的實際應用畫面截圖。</li>
+    </ul>
+    <p class="note">備註：本手冊政策內容以撰寫時可查證之公開資料為準，IB（國際文憑）課程之探究方法論細節（如知識理論、專題探究）目前資料有限，建議另行蒐集IB官方課程文件補充，並於出發前一個月更新學習指導要領修訂之最新進展。</p>
+  </div>
+
+  <div class="docnav-btns">
+    <a href="t1.html">← 上一冊：主題一・數位學習與GIGA School政策實踐</a>
+    <a href="t3.html">下一冊：主題三・學校本位學生支持系統 →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>出訪前讀書會閱讀手冊｜主題二・探究導向與跨域課程設計</p></div></footer>
+
+</body>
+</html>

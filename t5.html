@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主題五｜地方教育治理與政策推動機制</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F1E9DA; --washi-deep:#E9DFC9; --sumi:#242019; --sumi-soft:#4A443B;
+  --indigo:#1F3A52; --indigo-deep:#152A3D; --vermilion:#A8452A; --vermilion-deep:#8B3821;
+  --gold:#B08D4F; --gold-soft:#D9C48F; --moss:#5B6B4C; --line:#D6C8A8;
+  --serif-jp:'Shippori Mincho','Zen Old Mincho',serif;
+  --serif-zh:'Noto Serif TC',serif; --sans-zh:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--washi); color:var(--sumi); font-family:var(--sans-zh); line-height:1.8;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+:focus-visible{outline:2px solid var(--vermilion); outline-offset:3px;}
+
+.topbar{position:sticky; top:0; z-index:50; background:rgba(241,233,218,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:var(--serif-jp); font-weight:700; letter-spacing:.03em; font-size:1rem; color:var(--indigo-deep);}
+.topnav{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
+.topnav a{font-family:var(--sans-zh); font-size:.82rem; font-weight:500; border:1px solid transparent; color:var(--sumi-soft); padding:7px 12px; border-radius:3px; transition:all .2s ease;}
+.topnav a:hover{color:var(--indigo-deep); border-color:var(--line);}
+.topnav a.active{background:var(--indigo-deep); color:var(--washi); border-color:var(--indigo-deep);}
+
+.doc-hero{background:var(--indigo-deep); color:var(--washi); padding:50px 0 40px;}
+.back-btn{display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid rgba(241,233,218,.35); color:var(--washi); padding:8px 16px; border-radius:2px; font-size:.8rem; margin-bottom:24px;}
+.back-btn:hover{background:rgba(241,233,218,.1);}
+.doc-hero-top{display:flex; align-items:center; gap:18px; margin-bottom:14px;}
+.doc-num{width:54px; height:54px; border-radius:50%; border:1.5px solid var(--gold-soft); color:var(--gold-soft); font-family:var(--serif-jp); font-weight:700; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-eyebrow{font-size:.75rem; letter-spacing:.2em; color:var(--gold-soft); font-weight:600;}
+.doc-hero h1{font-family:var(--serif-jp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; margin:6px 0 8px;}
+.doc-hero .tag{font-family:var(--serif-zh); color:#CBD8E2; font-size:.98rem; max-width:66ch;}
+
+.doc-toc{position:sticky; top:57px; z-index:40; background:var(--washi-deep); border-bottom:1px solid var(--line); overflow-x:auto;}
+.doc-toc-inner{max-width:900px; margin:0 auto; padding:0 28px; display:flex; gap:4px; white-space:nowrap;}
+.doc-toc a{font-size:.8rem; color:var(--sumi-soft); padding:12px 12px; border-bottom:2px solid transparent;}
+.doc-toc a:hover{color:var(--indigo-deep);}
+
+.doc-body{padding:44px 0 30px;}
+.doc-section{padding:36px 0; border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-section h2{font-family:var(--serif-jp); font-size:1.35rem; font-weight:700; color:var(--indigo-deep); margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+.doc-section h2 .mark{color:var(--vermilion); font-size:1rem;}
+.doc-section h3{font-family:var(--serif-jp); font-size:1.05rem; font-weight:700; color:var(--vermilion-deep); margin:26px 0 10px;}
+.doc-p{font-family:var(--serif-zh); color:var(--sumi-soft); margin-bottom:14px; max-width:74ch; font-size:.98rem;}
+.doc-ul{margin:8px 0 18px 22px; color:var(--sumi-soft); font-size:.94rem;}
+.doc-ul li{margin-bottom:8px;}
+.doc-ul.compact li{margin-bottom:4px;}
+
+.lead-text{font-family:var(--serif-zh); font-size:1.03rem; color:var(--sumi); padding:22px 26px; background:#FBF7EE; border-left:3px solid var(--vermilion); border-radius:0 4px 4px 0; margin-bottom:10px;}
+.tip-box{background:rgba(91,107,76,.08); border:1px dashed var(--moss); border-radius:4px; padding:16px 20px; font-size:.9rem; color:#3E4A34; margin:20px 0;}
+.tip-box b{color:var(--moss); font-family:var(--serif-jp);}
+
+.timeline{position:relative; padding-left:26px; margin:10px 0;}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1.5px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:20px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); border:2px solid var(--washi); box-shadow:0 0 0 1.5px var(--vermilion);}
+.tl-time{font-family:var(--serif-jp); font-weight:700; color:var(--indigo-deep); font-size:.9rem; margin-bottom:2px;}
+.tl-event{font-size:.9rem; color:var(--sumi-soft);}
+
+table.doc-table{width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0 22px;}
+table.doc-table th{background:var(--indigo-deep); color:var(--washi); padding:10px 14px; text-align:left; font-family:var(--serif-jp); font-weight:600; font-size:.78rem;}
+table.doc-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--sumi-soft); vertical-align:top;}
+table.doc-table tr:nth-child(even) td{background:#F8F2E3;}
+table.doc-table td:first-child{font-weight:600; color:var(--sumi);}
+
+.doc-steps{display:grid; gap:10px; margin:16px 0 22px;}
+.step-row{display:grid; grid-template-columns:100px 1fr; gap:16px; background:#FBF7EE; border:1px solid var(--line); border-radius:4px; padding:14px 18px; align-items:start;}
+.step-row .step-tag{font-family:var(--serif-jp); font-weight:700; color:var(--vermilion-deep); font-size:.85rem;}
+.step-row p{font-size:.88rem; color:var(--sumi-soft);}
+
+.q-list{list-style:none; margin-top:8px;}
+.q-list li{position:relative; padding:13px 0 13px 34px; border-bottom:1px solid var(--line); font-size:.93rem; color:var(--sumi-soft); font-family:var(--serif-zh);}
+.q-list li::before{content:"問"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:var(--vermilion); color:var(--washi); font-size:.65rem; font-family:var(--serif-jp); display:flex; align-items:center; justify-content:center;}
+.q-group{font-family:var(--serif-jp); font-size:.95rem; color:var(--indigo-deep); font-weight:700; margin:22px 0 6px;}
+
+.kw-table{width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px;}
+.kw-table th{text-align:left; padding:9px 14px; font-family:var(--serif-jp); font-size:.76rem; color:var(--gold); border-bottom:2px solid var(--gold);}
+.kw-table td{padding:9px 14px; border-bottom:1px solid var(--line);}
+.kw-table td:nth-child(1){font-weight:600; color:var(--sumi);}
+.kw-table td:nth-child(2){color:var(--vermilion-deep); font-family:var(--serif-jp);}
+.kw-table td:nth-child(3){color:var(--sumi-soft); font-style:italic;}
+
+.note{font-size:.82rem; color:#8C8578; margin-top:26px; border-top:1px dashed var(--line); padding-top:16px;}
+
+.docnav-btns{display:flex; justify-content:space-between; gap:14px; padding:30px 0 60px; flex-wrap:wrap;}
+.docnav-btns a{font-size:.85rem; color:var(--indigo-deep); border:1px solid var(--line); padding:10px 18px; border-radius:2px; background:#FBF7EE;}
+.docnav-btns a:hover{border-color:var(--gold);}
+
+footer{background:var(--sumi); color:var(--washi-deep); padding:36px 0 26px; text-align:center;}
+footer p{font-size:.76rem; color:#8C8578;}
+
+@media (max-width:640px){.topnav{display:none;} .doc-hero{padding:40px 0 30px;} .step-row{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">115年度國民教育中央輔導團日本出國考察</div>
+    <nav class="topnav">
+      <a href="index.html">總覽</a>
+      <a href="t1.html">主題一</a>
+      <a href="t2.html">主題二</a>
+      <a href="t3.html">主題三</a>
+      <a href="t4.html">主題四</a>
+      <a href="t5.html" class="active">主題五</a>
+      <a href="etiquette.html">禮儀手冊</a>
+    </nav>
+  </div>
+</div>
+
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-btn" href="index.html">← 返回六冊總覽</a>
+    <div class="doc-hero-top">
+      <div class="doc-num">五</div>
+      <div>
+        <div class="doc-eyebrow">對應主題：地方教育治理與政策推動機制</div>
+        <h1>地方教育治理與政策推動機制</h1>
+      </div>
+    </div>
+    <p class="tag">教育委員會制度、三級治理架構與政策從中央到現場的落實流程</p>
+  </div>
+</section>
+
+<nav class="doc-toc">
+  <div class="doc-toc-inner">
+    <a href="#intro">導言</a>
+    <a href="#s1">一・時間軸</a>
+    <a href="#s2">二・三級治理</a>
+    <a href="#s3">三・教育委員會</a>
+    <a href="#s4">四・2015改革</a>
+    <a href="#s5">五・財政機制</a>
+    <a href="#s6">六・落實流程</a>
+    <a href="#s7">七・NEXT GIGA案例</a>
+    <a href="#s8">八・台日對照</a>
+    <a href="#s9">九・觀察提問</a>
+    <a href="#s10">十・關鍵詞</a>
+    <a href="#s11">十一・延伸閱讀</a>
+  </div>
+</nav>
+
+<main class="wrap doc-body">
+
+  <div class="doc-section" id="intro">
+    <h2><span class="mark">★</span>導言</h2>
+    <div class="lead-text">日本的教育政策之所以能在保有中央方向性的同時，維持地方一定程度的自主與彈性，關鍵在於一套已運作近七十年、並於2015年經歷重大改革的地方教育治理架構——教育委員會制度。理解這套制度的組織設計、任命邏輯與財政機制，才能真正看懂「一項政策如何從文部科學省的一紙答申，走到一間教室的一堂課」。</div>
+    <p class="doc-p">本手冊聚焦三個核心：三級治理架構（中央、都道府縣、市町村）如何分工、教育委員會制度本體如何運作、以及政策從規劃到現場執行的具體流程，並以GIGA School／NEXT GIGA的實際案例，說明治理層級如何因應政策需求而調整。</p>
+  </div>
+
+  <div class="doc-section" id="s1">
+    <h2><span class="mark">一</span>政策發展時間軸一覽</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">1956</div><div class="tl-event">《地方教育行政的組織及運營相關法律》（地教行法）公布，確立教育委員會制度的法源，全國地方公共團體皆須設置教育委員會</div></div>
+      <div class="tl-item"><div class="tl-time">1999</div><div class="tl-event">地方分權推進相關法律整備：教育長選任程序簡化，取消中央或都道府縣的事前承認手續</div></div>
+      <div class="tl-item"><div class="tl-time">2005–2006</div><div class="tl-event">「三位一體改革」推動財源地方化，義務教育費國庫負擔比例自二分之一調降至三分之一</div></div>
+      <div class="tl-item"><div class="tl-time">2011</div><div class="tl-event">大津市中學生霸凌自殺事件，暴露教育委員會決策遲緩、責任歸屬不明的結構性問題，成為後續制度改革的直接導火線</div></div>
+      <div class="tl-item"><div class="tl-time">2013</div><div class="tl-event">中央教育審議會第166號答申《今後的地方教育行政應有之方式》，提出強化教育長責任與角色定位、改善教育委員會決策效能等具體建議</div></div>
+      <div class="tl-item"><div class="tl-time">2014.6</div><div class="tl-event">地教行法修正案通過</div></div>
+      <div class="tl-item"><div class="tl-time">2015.4</div><div class="tl-event">修正法施行：廢除「教育委員長」職位，教育長與教育委員長一本化；新設「總合教育會議」，由首長與教育委員會協議教育大綱</div></div>
+      <div class="tl-item"><div class="tl-time">2024〜</div><div class="tl-event">NEXT GIGA換機制度以「都道府縣基金＋共同調達」取代第一期市町村各自採購，是治理層級上移的具體政策案例</div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="s2">
+    <h2><span class="mark">二</span>三級治理架構總覽</h2>
+    <p class="doc-p">日本教育行政採取中央、都道府縣、市町村三級架構，權責分工明確，但並非單純的上令下行，而是三個層級各自擁有法定的決策與執行空間：</p>
+    <table class="doc-table">
+      <thead><tr><th>層級</th><th>主要機關</th><th>核心職能</th></tr></thead>
+      <tbody>
+        <tr><td>中央</td><td>文部科學省＋中央教育審議會</td><td>制定教育政策方針、學習指導要領、法律與預算編列；透過答申確立政策理念方向；分配義務教育費國庫負擔金與各類補助</td></tr>
+        <tr><td>都道府縣</td><td>都道府縣教育委員會</td><td>公立高中與特別支援學校的設置管理；市町村立學校教職員的任免、薪給負擔與人事異動；縣層級的研修體系（教育中心）；縣內共同調達等跨市町村事務</td></tr>
+        <tr><td>市町村</td><td>市町村教育委員會</td><td>公立小學、中學的設置管理；教職員的日常勤務監督（人事權多在都道府縣，但職務監督在市町村）；校舍與設備採購執行；學校日常營運</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">這套「人事權在都道府縣、設置管理權在市町村」的分離設計，是日本地方教育治理的一大特色，目的在於：即使市町村財政狀況不一，教職員的薪資與素質仍能維持全國一定水準，避免因地方財政落差造成教育機會不均。</p>
+    <div class="tip-box"><b>💡 政令指定都市的特例｜</b>人口達一定規模以上的政令指定都市（如さいたま市），在教育行政上享有部分等同都道府縣的權限（例如教職員人事的部分權責），是三級架構中的特殊節點，觀察時可留意其與一般市町村教委在權限範圍上的差異。</div>
+  </div>
+
+  <div class="doc-section" id="s3">
+    <h2><span class="mark">三</span>教育委員會制度：組織、任命與制度理念</h2>
+    <h3>3.1　組織構成</h3>
+    <p class="doc-p">依《地方教育行政的組織及運營相關法律》，教育委員會為合議制的行政委員會，獨立於地方公共團體首長（知事、市長）之外自行擁有決定權，負責統籌轄區內學校教育、社會教育、文化、體育等廣泛業務。其組成原則為：</p>
+    <table class="doc-table">
+      <thead><tr><th>職位</th><th>人數</th><th>任期</th><th>任命方式</th></tr></thead>
+      <tbody>
+        <tr><td>教育長（常勤）</td><td>1人</td><td>3年（可連任）</td><td>由首長經地方議會同意後直接任命，須具備人格高潔、對教育行政有識見之資格</td></tr>
+        <tr><td>教育委員（非常勤）</td><td>原則4人</td><td>4年（可連任）</td><td>由首長經地方議會同意後任命，須具備對教育、學術、文化有識見之資格</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">教育長綜理教育委員會會務並代表教育委員會，具體包含：主持教育委員會會議、掌管教育委員會權限範圍內所有事務的具體執行、統籌事務局並指揮監督所屬職員——換言之，教育長同時是決策代表與行政執行首長，是整個教育委員會體系運作的核心角色。</p>
+    <h3>3.2　制度背後的三個理念（レイマンコントロール原則）</h3>
+    <p class="doc-p">日本教育委員會制度的設計，是為了同時實現以下三個理念，也是理解這套制度為何採取「合議制、獨立於首長」設計的關鍵：</p>
+    <ul class="doc-ul">
+      <li><b>政治中立性</b>：教育內容必須維持中立公正，避免教育行政執行受個人價值判斷或特定黨派政治力影響；</li>
+      <li><b>安定性・繼續性</b>：教育攸關兒童健全成長發展，須在一貫方針下穩定推行，不應隨首長選舉更替而劇烈震盪；</li>
+      <li><b>地域住民參與</b>：教育是地域住民高度關心的行政領域，不應只由專業人士主導，而須廣納地域住民參與（此即教育委員一般由具社會識見之非教育專業人士出任的設計原理，日文稱為「レイマンコントロール」，即外行人控制／民意代表監督之意）。</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s4">
+    <h2><span class="mark">四</span>2015年制度改革：從分責不清到總合教育會議</h2>
+    <h3>4.1　改革的導火線</h3>
+    <p class="doc-p">2011年大津市發生中學生霸凌自殺事件，事後調查發現教育委員會在危機應對上決策遲緩、責任歸屬不明——當時制度下，「教育委員長」（教育委員互選產生的會議主持人與代表）與「教育長」（實際行政執行負責人）是兩個不同角色，容易造成外界不清楚究竟由誰對教育行政負最終責任。此事件成為推動教育委員會制度全面改革的直接導火線。</p>
+    <h3>4.2　改革內容：2014年修法、2015年施行</h3>
+    <table class="doc-table">
+      <thead><tr><th>改革項目</th><th>改革前</th><th>改革後（2015.4起）</th></tr></thead>
+      <tbody>
+        <tr><td>代表者</td><td>教育委員長（教育委員互選產生）與教育長（教育委員之一兼任行政首長）分立</td><td>廢除教育委員長，教育長與教育委員長角色一本化，教育長成為教育委員會唯一代表</td></tr>
+        <tr><td>任命方式</td><td>教育長由教育委員會內部從教育委員中選任</td><td>教育長由首長經議會同意後直接任命，責任歸屬更明確</td></tr>
+        <tr><td>首長與教育委員會的聯繫機制</td><td>無固定協議平台，首長對教育政策影響力有限</td><td>新設「總合教育會議」，由首長召集，與教育委員會協議教育大綱與重大政策方向</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">改革的三大目標明確寫入政策說明：明確化地方教育行政的責任歸屬、建構迅速的危機管理體制、強化首長與教育委員會之間的聯繫協作。這套「總合教育會議」機制，某種程度上是在保留教育行政政治中立性的前提下，為首長開啟一條參與教育政策方向討論的正式管道——觀察日本地方政府推動GIGA、生成式AI、SEL等跨局處政策時，總合教育會議往往是首長與教育委員會取得共識的關鍵場域。</p>
+  </div>
+
+  <div class="doc-section" id="s5">
+    <h2><span class="mark">五</span>地方教育財政機制</h2>
+    <h3>5.1　義務教育費國庫負擔制度</h3>
+    <p class="doc-p">義務教育費國庫負擔制度是日本教育財政最核心的機制，其設計目的在於：即使各地方公共團體財政能力不同，也能確保全國義務教育階段的教職員配置與薪資水準維持一致，落實教育機會均等與水準的維持提升（法源依據為日本憲法第26條國民受教育權保障）。</p>
+    <table class="doc-table">
+      <thead><tr><th>負擔方</th><th>負擔比例</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>國（中央）</td><td>三分之一</td><td>2005–2006年「三位一體改革」前為二分之一，之後調降至三分之一，是中央地方財政權限重新分配的重大變革</td></tr>
+        <tr><td>都道府縣・政令市</td><td>三分之二</td><td>透過地方稅收與地方交付稅（中央對財政能力較弱地方的補助性移轉支付）共同支應</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">此制度僅涵蓋公立義務教育學校（小學、中學、義務教育學校、中等教育學校前期課程及特別支援學校小中學部）教職員的「給與費」（薪資），至於校舍施設費、教科書無償配布等另有個別法律規範不同的國庫負擔比例。國庫負擔比例調降背後的政策爭論，是「維持全國均一水準」與「擴大地方財政自主裁量」兩種立場的長期拉鋸，至今仍是日本教育財政界持續討論的議題。</p>
+    <h3>5.2　地方交付稅的補位角色</h3>
+    <p class="doc-p">地方交付稅制度是彌補地方公共團體財政能力落差的機制：財政能力較弱的地方公共團體，其應負擔的義務教育經費份額，會透過地方交付稅獲得中央挹注補足，理論上確保即使財政狀況不佳的地方，也不至於因此犧牲教育經費——但地方交付稅整體規模若呈現下降趨勢，對財政能力較弱地區的教育經費穩定性仍構成潛在風險，是觀察地方教育財政時值得留意的結構性議題。</p>
+  </div>
+
+  <div class="doc-section" id="s6">
+    <h2><span class="mark">六</span>政策從中央到現場的落實流程</h2>
+    <p class="doc-p">結合前述治理架構與財政機制，可以整理出一套日本教育政策「從中央理念到教室現場」的標準推動流程，這套流程模型適用於理解GIGA School、COCOLO方案、生成式AI指引等本次參訪涉及的各項政策：</p>
+    <div class="doc-steps">
+      <div class="step-row"><div class="step-tag">① 理念形成</div><p><b>中央教育審議會</b>——召開審議會議，彙整專家學者、現場代表意見，發布答申，確立政策理念方向與大原則</p></div>
+      <div class="step-row"><div class="step-tag">② 立法與預算</div><p><b>文部科學省＋國會</b>——依答申方向研擬具體法案或修正案，編列補正預算或年度預算，作為政策執行的法源與財源基礎</p></div>
+      <div class="step-row"><div class="step-tag">③ 中央地方協議</div><p><b>首長＋都道府縣／市町村教育委員會（總合教育會議）</b>——地方首長召集總合教育會議，與教育委員會協議教育大綱，將中央政策方向轉譯為地方施政重點</p></div>
+      <div class="step-row"><div class="step-tag">④ 地方實施計畫</div><p><b>都道府縣教育委員會</b>——訂定縣層級實施計畫，進行跨市町村的資源調度（如共同調達、縣立研修課程規劃）</p></div>
+      <div class="step-row"><div class="step-tag">⑤ 現場執行</div><p><b>市町村教育委員會＋學校</b>——採購執行、人事配置、教師研修、校內研修主題設定，將政策具體落實為學校日常運作</p></div>
+      <div class="step-row"><div class="step-tag">⑥ 效果檢證</div><p><b>國立教育政策研究所（NIER）＋文部科學省</b>——透過調查研究（如端末利用狀況調查、全國學力調查）檢證政策成效，回饋作為下一輪政策修正的依據</p></div>
+    </div>
+    <p class="doc-p">這是一個週期性的政策推動循環（近似PDCA：Plan規劃、Do執行、Check檢核、Act修正），而非一次性的由上而下命令。理解這套流程，有助於在座談中準確定位「眼前接觸的單位，正處於這套流程的哪一個環節」，進而問出貼近該單位職能的問題（例如：對教育委員會宜問「④地方實施計畫如何轉譯中央方向」，對學校端宜問「⑤現場執行遭遇的實務落差」）。</p>
+  </div>
+
+  <div class="doc-section" id="s7">
+    <h2><span class="mark">七</span>案例解析：以NEXT GIGA為例看治理層級上移</h2>
+    <p class="doc-p">NEXT GIGA（GIGA School第二期）換機制度的設計變化，是觀察上述六階段流程與治理層級調整的最佳案例：</p>
+    <ul class="doc-ul">
+      <li><b>第一期（2019–2021）</b>：由市町村教育委員會各自採購端末，優點是貼近在地需求，缺點是規格分歧、價格缺乏規模議價能力，也造成校際落差；</li>
+      <li><b>第二期（NEXT GIGA，2024〜）</b>：改由都道府縣設立基金，統籌辦理共同調達——這是治理層級由市町村上移至都道府縣的具體制度調整，目的在於解決第一期規格分歧與價格問題；</li>
+      <li><b>政策語言的同步轉變</b>：文件關鍵詞從「整備」（建置）轉為「利活用的日常化」「質的提升」，反映政策推動已從前段的基礎建設階段，進入後段的落地深化階段，這也對應了前述六階段流程中，「效果檢證與回饋」階段所發揮的作用——第一期執行中發現的問題，直接導致第二期治理層級的制度調整。</li>
+    </ul>
+    <div class="tip-box"><b>💡 觀察建議｜</b>治理層級的調整，往往是「地方施政的自主性」與「規模化效率」兩種價值的權衡結果。建議在都道府縣與市町村兩個層級的座談中，分別詢問對這次治理層級上移的評價——都道府縣端可能強調效率與規格統一的優點，市町村端則可能反映在地彈性受限的顧慮，兩相對照能看出政策調整的真實代價。</div>
+  </div>
+
+  <div class="doc-section" id="s8">
+    <h2><span class="mark">八</span>台日對照速覽表</h2>
+    <table class="doc-table">
+      <thead><tr><th>面向</th><th>日本</th><th>台灣</th></tr></thead>
+      <tbody>
+        <tr><td>地方教育行政機關</td><td>教育委員會（合議制、獨立於首長的行政委員會）</td><td>教育局（處）（首長制、隸屬地方政府一級機關）</td></tr>
+        <tr><td>首長與教育行政的關係</td><td>首長透過總合教育會議協議教育大綱，教育委員會仍具獨立決定權</td><td>教育局長由首長任命，隸屬地方政府層級節制</td></tr>
+        <tr><td>教育經費分擔</td><td>義務教育費國庫負擔制度：國三分之一、地方三分之二，法定比例明確</td><td>中央對地方教育經費補助以計畫型補助為主，缺乏類似法定固定比例機制</td></tr>
+        <tr><td>治理層級調整案例</td><td>NEXT GIGA由市町村採購上移至都道府縣共同調達，屬制度化的常態機制</td><td>中央統一採購為主（生生用平板），尚未發展出縣市層級的彈性調度機制</td></tr>
+        <tr><td>政策落實流程</td><td>中央答申→總合教育會議協議→縣實施計畫→市町村執行→NIER等單位效果檢證，形成制度化循環</td><td>政策由中央訂定後多由地方政府直接執行，回饋修正機制較缺乏制度化設計</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s9">
+    <h2><span class="mark">九</span>現場觀察建議與提問方向</h2>
+    <div class="q-group">文部科學省層級</div>
+    <ul class="q-list">
+      <li>總合教育會議機制運作至今，首長對教育政策方向的實質影響力如何？是否曾出現首長意見與教育委員會專業判斷相左的案例？如何處理？</li>
+      <li>義務教育費國庫負擔比例自二分之一調降至三分之一後，對地方教育經費穩定性造成哪些具體影響？</li>
+    </ul>
+    <div class="q-group">都道府縣教育委員會層級</div>
+    <ul class="q-list">
+      <li>縣層級實施計畫如何轉譯中央的政策答申？從答申發布到縣實施計畫定案，實際歷時多久？</li>
+      <li>NEXT GIGA共同調達上移至都道府縣後，市町村端的反饋如何？是否有市町村對規格統一表達保留意見？</li>
+    </ul>
+    <div class="q-group">市町村教育委員會與學校層級</div>
+    <ul class="q-list">
+      <li>政策執行過程中，市町村教委與學校之間的溝通機制為何？學校端對政策的意見如何回饋至市町村，再往上傳遞？</li>
+      <li>政令指定都市（如さいたま市）在教育行政權限上，與一般市町村教委具體有哪些差異？這些差異對政策執行速度或彈性有何影響？</li>
+    </ul>
+    <div class="q-group">通用一題</div>
+    <ul class="q-list">
+      <li>以本次參訪關注的政策（GIGA、生徒指導、授業研究等任一項）為例，可否具體描述它從中央答申到貴單位現場執行，實際走過的流程與時間軸？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s10">
+    <h2><span class="mark">十</span>關鍵詞三語對照表</h2>
+    <table class="kw-table">
+      <thead><tr><th>中文</th><th>日文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>教育委員會</td><td>教育委員会</td><td>Board of Education</td></tr>
+        <tr><td>教育長</td><td>教育長</td><td>Superintendent of education</td></tr>
+        <tr><td>教育委員</td><td>教育委員</td><td>Board member</td></tr>
+        <tr><td>總合教育會議</td><td>総合教育会議</td><td>General Council for Education</td></tr>
+        <tr><td>地方教育行政組織及運營相關法律</td><td>地方教育行政の組織及び運営に関する法律</td><td>Act on the Organization and Operation of Local Educational Administration</td></tr>
+        <tr><td>外行人控制原則</td><td>レイマンコントロール</td><td>Layman control principle</td></tr>
+        <tr><td>都道府縣教育委員會</td><td>都道府県教育委員会</td><td>Prefectural board of education</td></tr>
+        <tr><td>市町村教育委員會</td><td>市町村教育委員会</td><td>Municipal board of education</td></tr>
+        <tr><td>政令指定都市</td><td>政令指定都市</td><td>Designated city</td></tr>
+        <tr><td>義務教育費國庫負擔制度</td><td>義務教育費国庫負担制度</td><td>National Treasury Burden System for Compulsory Education Expenses</td></tr>
+        <tr><td>地方交付稅</td><td>地方交付税</td><td>Local allocation tax</td></tr>
+        <tr><td>三位一體改革</td><td>三位一体の改革</td><td>Trinity reform (fiscal decentralization)</td></tr>
+        <tr><td>共同調達</td><td>共同調達</td><td>Joint procurement</td></tr>
+        <tr><td>教育大綱</td><td>教育に関する大綱</td><td>General guideline on education</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s11">
+    <h2><span class="mark">十一</span>延伸閱讀資源</h2>
+    <h3>政策文件與官方說明</h3>
+    <ul class="doc-ul compact">
+      <li>文部科學省《教育委員會制度について》官方說明頁面</li>
+      <li>中央教育審議會第166號答申《今後的地方教育行政應有之方式》（2013）</li>
+      <li>《地方分權時代における教育委員会の在り方について》部會彙整</li>
+      <li>義務教育費國庫負擔制度相關文部科學省政策說明</li>
+    </ul>
+    <h3>研究資料</h3>
+    <ul class="doc-ul compact">
+      <li>小山永樹（筑波大學）《日本の教育行政と自治体の役割》——分野別自治制度說明資料</li>
+      <li>全國都道府縣教育委員會連合會官方網站——各地教委合作與政策研討的全國性組織</li>
+    </ul>
+    <h3>台灣端對照資料</h3>
+    <ul class="doc-ul compact">
+      <li>教育部《各國學制手冊——亞洲01：日本學制手冊》（2024）——可作為快速掌握基本框架的入門資料，惟地方治理細節有限，建議搭配本手冊延伸閱讀</li>
+    </ul>
+    <h3>建議蒐集的現場一手資料</h3>
+    <ul class="doc-ul compact">
+      <li>縣或市層級教育大綱文本（総合教育会議決議內容）；</li>
+      <li>都道府縣與市町村教委的組織架構圖與權限分工說明；</li>
+      <li>NEXT GIGA共同調達的縣級說明文件；</li>
+      <li>市町村教委年度施政方針或教育計畫書。</li>
+    </ul>
+    <p class="note">備註：本手冊之制度說明與財政數字以撰寫時可查證之公開資料為準，義務教育費國庫負擔比例、地方交付稅制度等財政數據建議出發前一個月更新確認最新年度狀況。</p>
+  </div>
+
+  <div class="docnav-btns">
+    <a href="t4.html">← 上一冊：主題四・授業研究與教師專業學習社群</a>
+    <a href="etiquette.html">下一冊：禮儀手冊・理解日本歷史文化與參訪禮儀 →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>出訪前讀書會閱讀手冊｜主題五・地方教育治理與政策推動機制</p></div></footer>
+
+</body>
+</html>

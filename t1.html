@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主題一｜數位學習與GIGA School政策實踐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F1E9DA; --washi-deep:#E9DFC9; --sumi:#242019; --sumi-soft:#4A443B;
+  --indigo:#1F3A52; --indigo-deep:#152A3D; --vermilion:#A8452A; --vermilion-deep:#8B3821;
+  --gold:#B08D4F; --gold-soft:#D9C48F; --moss:#5B6B4C; --line:#D6C8A8;
+  --serif-jp:'Shippori Mincho','Zen Old Mincho',serif;
+  --serif-zh:'Noto Serif TC',serif; --sans-zh:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--washi); color:var(--sumi); font-family:var(--sans-zh); line-height:1.8;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+:focus-visible{outline:2px solid var(--vermilion); outline-offset:3px;}
+
+.topbar{position:sticky; top:0; z-index:50; background:rgba(241,233,218,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:var(--serif-jp); font-weight:700; letter-spacing:.03em; font-size:1rem; color:var(--indigo-deep);}
+.topnav{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
+.topnav a{font-family:var(--sans-zh); font-size:.82rem; font-weight:500; border:1px solid transparent; color:var(--sumi-soft); padding:7px 12px; border-radius:3px; transition:all .2s ease;}
+.topnav a:hover{color:var(--indigo-deep); border-color:var(--line);}
+.topnav a.active{background:var(--indigo-deep); color:var(--washi); border-color:var(--indigo-deep);}
+
+.doc-hero{background:var(--indigo-deep); color:var(--washi); padding:50px 0 40px;}
+.back-btn{display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid rgba(241,233,218,.35); color:var(--washi); padding:8px 16px; border-radius:2px; font-size:.8rem; margin-bottom:24px;}
+.back-btn:hover{background:rgba(241,233,218,.1);}
+.doc-hero-top{display:flex; align-items:center; gap:18px; margin-bottom:14px;}
+.doc-num{width:54px; height:54px; border-radius:50%; border:1.5px solid var(--gold-soft); color:var(--gold-soft); font-family:var(--serif-jp); font-weight:700; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-eyebrow{font-size:.75rem; letter-spacing:.2em; color:var(--gold-soft); font-weight:600;}
+.doc-hero h1{font-family:var(--serif-jp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; margin:6px 0 8px;}
+.doc-hero .tag{font-family:var(--serif-zh); color:#CBD8E2; font-size:.98rem; max-width:66ch;}
+.doc-hero .scope{display:inline-block; margin-top:16px; font-size:.78rem; color:var(--gold-soft); border:1px solid rgba(217,196,143,.4); padding:5px 12px; border-radius:2px;}
+
+.doc-toc{position:sticky; top:57px; z-index:40; background:var(--washi-deep); border-bottom:1px solid var(--line); overflow-x:auto;}
+.doc-toc-inner{max-width:900px; margin:0 auto; padding:0 28px; display:flex; gap:4px; white-space:nowrap;}
+.doc-toc a{font-size:.8rem; color:var(--sumi-soft); padding:12px 12px; border-bottom:2px solid transparent;}
+.doc-toc a:hover{color:var(--indigo-deep);}
+
+.doc-body{padding:44px 0 30px;}
+.doc-section{padding:36px 0; border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-section h2{font-family:var(--serif-jp); font-size:1.35rem; font-weight:700; color:var(--indigo-deep); margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+.doc-section h2 .mark{color:var(--vermilion); font-size:1rem;}
+.doc-section h3{font-family:var(--serif-jp); font-size:1.05rem; font-weight:700; color:var(--vermilion-deep); margin:26px 0 10px;}
+.doc-p{font-family:var(--serif-zh); color:var(--sumi-soft); margin-bottom:14px; max-width:74ch; font-size:.98rem;}
+.doc-ul{margin:8px 0 18px 22px; color:var(--sumi-soft); font-size:.94rem;}
+.doc-ul li{margin-bottom:8px;}
+.doc-ul.compact li{margin-bottom:4px;}
+
+.lead-text{font-family:var(--serif-zh); font-size:1.03rem; color:var(--sumi); padding:22px 26px; background:#FBF7EE; border-left:3px solid var(--vermilion); border-radius:0 4px 4px 0; margin-bottom:10px;}
+.tip-box{background:rgba(91,107,76,.08); border:1px dashed var(--moss); border-radius:4px; padding:16px 20px; font-size:.9rem; color:#3E4A34; margin:20px 0;}
+.tip-box b{color:var(--moss); font-family:var(--serif-jp);}
+
+.timeline{position:relative; padding-left:26px; margin:10px 0;}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1.5px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:20px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); border:2px solid var(--washi); box-shadow:0 0 0 1.5px var(--vermilion);}
+.tl-time{font-family:var(--serif-jp); font-weight:700; color:var(--indigo-deep); font-size:.9rem; margin-bottom:2px;}
+.tl-event{font-size:.9rem; color:var(--sumi-soft);}
+
+table.doc-table{width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0 22px;}
+table.doc-table th{background:var(--indigo-deep); color:var(--washi); padding:10px 14px; text-align:left; font-family:var(--serif-jp); font-weight:600; font-size:.78rem;}
+table.doc-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--sumi-soft); vertical-align:top;}
+table.doc-table tr:nth-child(even) td{background:#F8F2E3;}
+table.doc-table td:first-child{font-weight:600; color:var(--sumi);}
+
+.q-list{list-style:none; margin-top:8px;}
+.q-list li{position:relative; padding:13px 0 13px 34px; border-bottom:1px solid var(--line); font-size:.93rem; color:var(--sumi-soft); font-family:var(--serif-zh);}
+.q-list li::before{content:"問"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:var(--vermilion); color:var(--washi); font-size:.65rem; font-family:var(--serif-jp); display:flex; align-items:center; justify-content:center;}
+
+.kw-table{width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px;}
+.kw-table th{text-align:left; padding:9px 14px; font-family:var(--serif-jp); font-size:.76rem; color:var(--gold); border-bottom:2px solid var(--gold);}
+.kw-table td{padding:9px 14px; border-bottom:1px solid var(--line);}
+.kw-table td:nth-child(1){font-weight:600; color:var(--sumi);}
+.kw-table td:nth-child(2){color:var(--vermilion-deep); font-family:var(--serif-jp);}
+.kw-table td:nth-child(3){color:var(--sumi-soft); font-style:italic;}
+
+.note{font-size:.82rem; color:#8C8578; margin-top:26px; border-top:1px dashed var(--line); padding-top:16px;}
+
+.docnav-btns{display:flex; justify-content:space-between; gap:14px; padding:30px 0 60px; flex-wrap:wrap;}
+.docnav-btns a{font-size:.85rem; color:var(--indigo-deep); border:1px solid var(--line); padding:10px 18px; border-radius:2px; background:#FBF7EE;}
+.docnav-btns a:hover{border-color:var(--gold);}
+
+footer{background:var(--sumi); color:var(--washi-deep); padding:36px 0 26px; text-align:center;}
+footer p{font-size:.76rem; color:#8C8578;}
+
+@media (max-width:640px){.topnav{display:none;} .doc-hero{padding:40px 0 30px;}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">115年度國民教育中央輔導團日本出國考察</div>
+    <nav class="topnav">
+      <a href="index.html">總覽</a>
+      <a href="t1.html" class="active">主題一</a>
+      <a href="t2.html">主題二</a>
+      <a href="t3.html">主題三</a>
+      <a href="t4.html">主題四</a>
+      <a href="t5.html">主題五</a>
+      <a href="etiquette.html">禮儀手冊</a>
+    </nav>
+  </div>
+</div>
+
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-btn" href="index.html">← 返回六冊總覽</a>
+    <div class="doc-hero-top">
+      <div class="doc-num">一</div>
+      <div>
+        <div class="doc-eyebrow">全體參訪組別共同適用</div>
+        <h1>數位學習與 GIGA School 政策實踐</h1>
+      </div>
+    </div>
+    <p class="tag">從一人一機到生成式 AI——日本教育考察出國參訪系列參考手冊</p>
+    <span class="scope">每一參訪單位皆建議留意本主題觀察重點</span>
+  </div>
+</section>
+
+<nav class="doc-toc">
+  <div class="doc-toc-inner">
+    <a href="#intro">導言</a>
+    <a href="#s1">一・時間軸</a>
+    <a href="#s2">二・GIGA全貌</a>
+    <a href="#s3">三・政策工具箱</a>
+    <a href="#s4">四・NEXT GIGA</a>
+    <a href="#s5">五・生成式AI</a>
+    <a href="#s6">六・批判視角</a>
+    <a href="#s7">七・台日對照</a>
+    <a href="#s8">八・觀察提問</a>
+    <a href="#s9">九・關鍵詞</a>
+    <a href="#s10">十・延伸閱讀</a>
+  </div>
+</nav>
+
+<main class="wrap doc-body">
+
+  <div class="doc-section" id="intro">
+    <h2><span class="mark">★</span>導言</h2>
+    <div class="lead-text">日本用兩年時間完成硬體部署（一人一機），這是台灣「生生用平板」政策所熟悉的故事。真正值得參考的，是硬體到位之後的五年裡，日本如何搭建一整套「機器之後」的政策工具箱——教學實例平台、支援人力、線上評量基礎設施、學習儀表板、生成式AI指引——這些工具箱共同回答同一個問題：「機器發下去之後，教學品質從哪裡來？」</div>
+    <p class="doc-p">本手冊整理日本 GIGA School 構想自 2019 年推動至今的完整政策弧線，做為出國參訪前的共同知識基礎，協助各組成員在參訪現場能提出有品質、有比較框架的問題，並在觀課時具備判讀依據。</p>
+    <div class="tip-box"><b>💡 使用建議｜</b>本主題為全體參訪組別共同觀察重點，建議每到一個參訪單位，都先確認：這裡目前處於本手冊時間軸中的哪一個階段？正在使用工具箱中的哪一項工具？</div>
+  </div>
+
+  <div class="doc-section" id="s1">
+    <h2><span class="mark">一</span>政策發展時間軸一覽</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">2013–2017</div><div class="tl-event">荒川區、澀谷區等地方政府先行推動「一人一機」，早於全國政策</div></div>
+      <div class="tl-item"><div class="tl-time">2019.12</div><div class="tl-event">GIGA School 構想公布：全國中小學生一人一機＋校園高速網路</div></div>
+      <div class="tl-item"><div class="tl-time">2020</div><div class="tl-event">COVID-19 停課，硬體部署大幅提前；StuDX Style 教學實例平台上線</div></div>
+      <div class="tl-item"><div class="tl-time">2021</div><div class="tl-event">硬體普及完成（約1,300萬台）；《令和的日本型學校教育》答申公布，定調「個別最適」×「協働」雙軸</div></div>
+      <div class="tl-item"><div class="tl-time">2022</div><div class="tl-event">GIGA School 運營支援中心整建；《教育數據利活用路線圖》公布</div></div>
+      <div class="tl-item"><div class="tl-time">2023.7</div><div class="tl-event">文部科學省公布《生成式AI利用暫定指引》初版，限定試點、審慎起步</div></div>
+      <div class="tl-item"><div class="tl-time">2024.12</div><div class="tl-event">生成式AI指引 Ver.2.0 公布：拿掉「暫定」，轉向「人類中心的利活用」</div></div>
+      <div class="tl-item"><div class="tl-time">2024〜</div><div class="tl-event">NEXT GIGA（第二期）啟動：都道府縣基金、五年換機週期、最低規格提升</div></div>
+      <div class="tl-item"><div class="tl-time">2025〜</div><div class="tl-event">全國學力調查分階段 CBT 化（中學理科率先）；MEXCBT 持續擴大</div></div>
+    </div>
+    <div class="tip-box"><b>💡 觀察提示｜</b>日本硬體部署的「疫情加速」敘事常被強調，但其代價是「先有機器、後補教學」的結構性課題——這正是後續五年所有配套政策的起點。</div>
+  </div>
+
+  <div class="doc-section" id="s2">
+    <h2><span class="mark">二</span>GIGA School 構想全貌</h2>
+    <h3>2.1　第一期（2019–2021）：硬體推展</h3>
+    <p class="doc-p">全國約 1,300 萬名中小學生完成「一人一台端末」配置（Chromebook 佔比最高，另有 iPad、Windows 機）＋校內高速無線網路。原規劃分五年，因疫情停課壓力，於兩年內完成。</p>
+    <p class="doc-p">治理特徵：中央出錢定規格、市町村採購執行，形成「中央（文部科學省）→都道府縣→市町村教育委員會」的三級治理模式，與台灣中央統一採購模式相比，權責劃分明顯不同。</p>
+    <h3>2.2　政策核心方向：《令和的日本型學校教育》答申（2021）雙軸</h3>
+    <p class="doc-p">GIGA 只是工具，2021 年中央教育審議會答申才是定義「工具用來做什麼」的關鍵文件，其核心是以下兩軸「一體性地充實」：</p>
+    <table class="doc-table">
+      <thead><tr><th>軸線</th><th>內涵</th><th>課堂樣態</th></tr></thead>
+      <tbody>
+        <tr><td>個別最適な学び（個別最適化學習）</td><td>分為兩層：指導的個別化（依理解程度調整進度與方法，AI教材主攻此層）＋學習的個性化（依興趣關心開展探究）</td><td>AI派題、自主進度、學習歷程自我調節</td></tr>
+        <tr><td>協働的な学び（協作學習）</td><td>與多樣他者協作，產生個人無法企及的理解</td><td>小組協同、跨校跨地域交流、知識構成型拼圖法</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">答申同時將教師角色重新定義為「伴走者／引導者」，並明確拒絕全盤外包給科技的個人化路線，強調保留學校的全人功能（生徒指導、特別活動、班級共同體）——這是日本數位政策從一開始就內建「不能讓科技溶解共同體」的立場。</p>
+    <div class="tip-box"><b>💡 延伸觀察｜</b>官方文件並未處理「個別化」與「協同」兩軸之間可能存在的張力。這是現場座談中可以溫和提出的深度問題。</div>
+  </div>
+
+  <div class="doc-section" id="s3">
+    <h2><span class="mark">三</span>機器之外的政策工具箱</h2>
+    <p class="doc-p">這是本主題最值得攜回台灣參考的部分：日本並未止步於硬體建置，而是花五年時間搭建以下五項配套機制。</p>
+    <h3>3.1　StuDX Style——「明天就能用」的教學實例平台</h3>
+    <p class="doc-p">文部科學省官方網站，收錄以「馬上、任何科目、任何人」為標準的低門檻實例，從「用相機功能記錄植物觀察」等微小應用起步。其設計哲學是降低第一步的心理門檻，而非展示模範課——與多數強調「亮點課例」的教案平台路線不同。</p>
+    <h3>3.2　ICT 支援員——每四校一名</h3>
+    <p class="doc-p">政策目標配置比為 4 校 1 名，角色定位已從「修機器的人」演化為參與教材製作與授課計畫的協作者。另設有跨校技術營運中心，承接系統層級的支援工作。</p>
+    <h3>3.3　MEXCBT（線上評量國家基礎建設）</h3>
+    <p class="doc-p">文部科學省開發的 CBT 系統，截至 2024 年 11 月約有 2.8 萬校、890 萬帳號使用。用途已從評量延伸到日常學習：</p>
+    <ul class="doc-ul">
+      <li>家庭作業配信＋自動批改，減輕教師負擔；</li>
+      <li>週末推送題目、即時回饋；</li>
+      <li>晨間時段學生自選科目挑戰、寒暑假排程推送任務。</li>
+    </ul>
+    <p class="doc-p">全國學力調查正分階段 CBT 化（中學理科率先）。CBT 化的另一面是前所未有的「評量數據中央化」——資料由誰擁有、誰分析、誰被問責，是重要的數據治理課題。</p>
+    <h3>3.4　學習儀表板（Learning Dashboard）</h3>
+    <p class="doc-p">《教育數據利活用路線圖》（2022）定出大方向，地方政府依此發展出不同路線：部分地區整合學習軌跡、生理狀態與心理感受數據，供教師課中精準引導與輔導介入；亦有地區發展學生／教師雙軌儀表板，主打學生的自我調節能力。</p>
+    <div class="tip-box"><b>💡 敏感議題，建議謹慎提問｜</b>心理感受數據進入儀表板，學生知情同意如何取得？資料保存年限與存取權限為何？「被數據標記的孩子」是否有標籤化風險？這既是倫理問題，也是台灣未來勢必面對的制度設計課題。</div>
+    <h3>3.5　領航 DX 學校事業（2023–）</h3>
+    <p class="doc-p">指定示範校網絡，展示「不添購新軟體、用標準配備雲端工具就能做到的授課改善」，內含生成式AI試點校（約數十校起步、逐年擴大）——這是「以現場案例帶動現場」的擴散策略，與台灣前導學校機制有相近的設計邏輯，適合比較「示範校經驗如何規模化」。</p>
+  </div>
+
+  <div class="doc-section" id="s4">
+    <h2><span class="mark">四</span>NEXT GIGA（第二期）：從整備到活用</h2>
+    <p class="doc-p">第一期機器於 2024 年前後陸續到達汰換年限，日本並未簡單「再買一批」，而是藉換機整併制度：</p>
+    <ul class="doc-ul">
+      <li><b>都道府縣基金</b>：設立基金，由都道府縣統籌共同調達（第一期是市町村各自採購）——用採購層級的上移解決規格分歧與價格問題；</li>
+      <li><b>最低規格提升</b>：為影像編輯、AI 應用等高負載用途預留性能；</li>
+      <li><b>政策語言轉變</b>：文件關鍵詞從「整備」全面轉為「利活用的日常化」「質的提升」；同時將「活用格差」（地區間、學校間使用頻率落差）視為第二期最大課題；</li>
+      <li><b>校務 DX 並進</b>：數位化不只面向學生，校務系統整合、教師減負亦是明文目標，與工作方式改革相互掛鉤。</li>
+    </ul>
+    <div class="tip-box"><b>💡 台日對照｜</b>台灣「生生用平板」（數位學習精進方案，2022年起）大致相當於日本 2020–2021 年的政策位置；日本的 NEXT GIGA 則對應台灣未來即將面對的「第二期問題」（換機經費常態化、活用落差、數據治理）——可視為觀察自己未來五年的參考座標。</div>
+  </div>
+
+  <div class="doc-section" id="s5">
+    <h2><span class="mark">五</span>生成式 AI 政策：從暫定到人類中心的利活用</h2>
+    <h3>5.1　兩版指引比較</h3>
+    <table class="doc-table">
+      <thead><tr><th>項目</th><th>2023.7 暫定指引（初版）</th><th>2024.12 Ver.2.0</th></tr></thead>
+      <tbody>
+        <tr><td>名稱姿態</td><td>「暫定的」——先踩煞車</td><td>拿掉「暫定」，改為「利活用」框架</td></tr>
+        <tr><td>基本立場</td><td>限定試點學校，其他學校審慎</td><td>人類中心的利活用，由各學校、教委依發展階段自主判斷</td></tr>
+        <tr><td>文件定位</td><td>風險管控文件</td><td>定位為資訊活用能力培養的一環</td></tr>
+        <tr><td>教師端</td><td>提醒風險</td><td>明確鼓勵教師先行體驗，優先用於校務減負（文書草稿、通知、指導案初稿）</td></tr>
+        <tr><td>學生端</td><td>年齡限制、防止抄襲代寫</td><td>保留學術誠信與年齡規範，增加分階段活用的具體情境與檢核清單</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">轉折邏輯上，日本版本有兩個特色：一是「校務先行」，先讓 AI 減輕教師負擔，再談學生使用；二是不設全國統一規則，交由地方與學校判斷——表面是尊重自主，實際效果卻可能擴大學校之間的 AI 落差，這是可以在座談中提出的觀察點。</p>
+    <h3>5.2　現場案例：AI 已經在哪些課堂裡</h3>
+    <ul class="doc-ul">
+      <li><b>AI 適性教材（如 Qubena）</b>：部分地區全區中小學導入，AI 自動派題與批改讓單元節數減少約 25%（年省約 35 小時），省下的時間明文轉投 STEAM 探究——「AI 處理基礎知識習得、人類時間投入探究」是日本 AI 教材路線的標準敘事，值得在觀課時驗證：省下的時間是否真的變成了探究？</li>
+      <li>校內選拔的種子教師錄製示範影片、推廣生成式 AI 應用，形成教師社群內生擴散的設計；</li>
+      <li>長期 ICT 沉浸地區：「設備即日常」的樣態下，AI 工具已進入學生自主進度管理；</li>
+      <li>IB（國際文憑）課程學校：最尖銳的張力現場——IB 全球政策不禁用 AI，改以學術誠信規範（AI 產出須如引用文獻般標註），在極度要求原創與批判思考的評量下，學校如何具體劃線，是規格最高的一組對話題目。</li>
+    </ul>
+    <h3>5.3　觀課時的 AI 角色辨識架構</h3>
+    <p class="doc-p">在課堂看到平板時，可依下列層次快速判斷它正在扮演哪種角色：</p>
+    <table class="doc-table">
+      <thead><tr><th>層次</th><th>角色</th><th>對應學習型態</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>代替紙本（電子課本、拍照繳交）</td><td>數位化最淺層</td></tr>
+        <tr><td>2</td><td>AI 派題與批改（AI 適性教材型）</td><td>指導的個別化</td></tr>
+        <tr><td>3</td><td>協作平台（共編互評工具）</td><td>協働的な学び</td></tr>
+        <tr><td>4</td><td>探究工具（檢索、數據分析、創作產出）</td><td>學習的個性化</td></tr>
+        <tr><td>5</td><td>生成式 AI 對話（構想發散、改寫、追問）</td><td>最新層，出現頻率仍低</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">建議每堂觀課記錄五類角色出現的比例與時間，累積下來即為一份第一手的「日本課堂數位活用光譜」。</p>
+  </div>
+
+  <div class="doc-section" id="s6">
+    <h2><span class="mark">六</span>批判視角與觀察爭點</h2>
+    <ul class="doc-ul">
+      <li><b>活用格差</b>：調查數據顯示端末使用頻率存在明顯的地區與校際落差，「平均值的成功」可能掩蓋分配問題，建議追問後段學校的支援策略；</li>
+      <li><b>教師負擔的悖論</b>：ICT 政策本應減負，第一線卻常反映培訓與備課負擔增加，「校務先行」正是對此的政策回應，其成效值得深入了解；</li>
+      <li><b>個別最適化的深度質疑</b>：「個別最適化」若淪為孤立的螢幕刷題，恐與深度學習背道而馳——建議每校皆詢問：「貴校做了哪些刻意設計，來保護學生之間互相聆聽與對話的品質？」</li>
+      <li><b>教育科技的市場邏輯</b>：文部科學省之外，經濟產業省的相關計畫與 EdTech 補助金形成第二條推動軸線，教材公司深度嵌入公共教育體系，值得思考政策由誰的議程驅動；</li>
+      <li><b>數據隱私與兒童權利</b>：儀表板蒐集心理生理數據、評量系統的中央化、AI 教材的學習履歷商業歸屬，在個資保護法制下如何處理，是台灣同樣需要建立系統框架的課題；</li>
+      <li><b>健康與發展疑慮</b>：視力、姿勢、螢幕時間是家長團體普遍關切的議題，學校端「非螢幕時間」等因應措施，既是健康措施，也是一種教育哲學表態。</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s7">
+    <h2><span class="mark">七</span>台日政策對照速覽</h2>
+    <table class="doc-table">
+      <thead><tr><th>面向</th><th>日本</th><th>台灣</th></tr></thead>
+      <tbody>
+        <tr><td>硬體政策</td><td>GIGA（2019–2021 完成一人一機）</td><td>生生用平板／數位學習精進方案（2022–，中央統購）</td></tr>
+        <tr><td>政策核心文件</td><td>令和答申：個別最適×協働雙軸</td><td>108課綱素養導向＋數位學習推動計畫</td></tr>
+        <tr><td>教學實例支援</td><td>StuDX Style（低門檻日常實例）</td><td>偏亮點課例與平台內容之教案平台</td></tr>
+        <tr><td>人力支援</td><td>ICT支援員 4:1＋運營支援中心</td><td>數位學習推動辦公室、輔導團、廠商駐點</td></tr>
+        <tr><td>AI 適性平台</td><td>民間 AI 教材（如 Qubena）</td><td>公部門自建平台為主——公建 vs 民間市場是最大結構差異</td></tr>
+        <tr><td>生成式AI指引</td><td>2023暫定→2024 Ver.2.0（人類中心、地方判斷）</td><td>教育部中小學生成式AI使用指引（2023–）</td></tr>
+        <tr><td>評量數位化</td><td>MEXCBT＋全國學力調查CBT化</td><td>公部門自建診斷平台為主，會考尚未CBT化</td></tr>
+        <tr><td>換機制度</td><td>NEXT GIGA都道府縣基金（週期化、制度化軌道）</td><td>尚未制度化——是台灣最迫切可借鏡之處</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s8">
+    <h2><span class="mark">八</span>現場觀察建議與提問方向</h2>
+    <p class="doc-p">以下問題適用於接觸「數位學習政策」相關業務的教育行政單位、學校行政與教學現場：</p>
+    <ul class="q-list">
+      <li>換機制度以基金＋共同調達整合採購治理，設計時面臨的最大挑戰為何？如何協調不同層級的採購權責？</li>
+      <li>生成式AI指引將判斷權交由地方，如何監測隨之而來的校際落差？未來是否有滾動修正的規劃？</li>
+      <li>「個別最適」與「協働」的一體化，現場是否觀察到兩者互斥的證據？如何回應？</li>
+      <li>端末利用狀況的活用格差，分布型態與主要解釋變項為何？</li>
+      <li>學習儀表板／AI適性教材：AI判定與教師判斷衝突時，以誰的判斷為準？</li>
+      <li>AI 教材省下的教學時間，如何被制度性地導向探究學習，而非被行政事務吸收？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s9">
+    <h2><span class="mark">九</span>關鍵詞三語對照表</h2>
+    <table class="kw-table">
+      <thead><tr><th>中文</th><th>日文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>GIGA 學校構想</td><td>GIGAスクール構想</td><td>GIGA School Program</td></tr>
+        <tr><td>一人一機</td><td>一人一台端末</td><td>One device per student</td></tr>
+        <tr><td>個別最適化學習</td><td>個別最適な学び</td><td>Individually optimized learning</td></tr>
+        <tr><td>協作學習（政策語）</td><td>協働的な学び</td><td>Collaborative learning</td></tr>
+        <tr><td>教育數位轉型</td><td>教育DX</td><td>Digital transformation in education</td></tr>
+        <tr><td>活用落差</td><td>活用格差</td><td>Utilization gap</td></tr>
+        <tr><td>ICT 支援員</td><td>ICT支援員</td><td>ICT support staff</td></tr>
+        <tr><td>線上評量系統</td><td>MEXCBT（メクビット）</td><td>MEXT Computer Based Testing</td></tr>
+        <tr><td>學習儀表板</td><td>学習ダッシュボード</td><td>Learning dashboard</td></tr>
+        <tr><td>生成式 AI</td><td>生成AI</td><td>Generative AI</td></tr>
+        <tr><td>人類中心的利活用</td><td>人間中心の利活用</td><td>Human-centered utilization</td></tr>
+        <tr><td>資訊活用能力</td><td>情報活用能力</td><td>Information literacy / competency</td></tr>
+        <tr><td>學術誠信</td><td>学問的誠実性</td><td>Academic integrity</td></tr>
+        <tr><td>校務數位化</td><td>校務DX</td><td>Administrative DX</td></tr>
+        <tr><td>工作方式改革</td><td>働き方改革</td><td>Work style reform</td></tr>
+        <tr><td>AI 適性教材</td><td>AI型教材（AIドリル）</td><td>AI-powered adaptive drill</td></tr>
+        <tr><td>示範校</td><td>リーディングDXスクール</td><td>Leading DX school / pilot school</td></tr>
+        <tr><td>共同採購</td><td>共同調達</td><td>Joint procurement</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s10">
+    <h2><span class="mark">十</span>延伸閱讀資源</h2>
+    <h3>政策文件</h3>
+    <ul class="doc-ul compact">
+      <li>文部科學省《初等中等教育階段生成式AI利活用指引 Ver.2.0》（2024.12）</li>
+      <li>中央教育審議會《令和的日本型學校教育》答申概要版</li>
+    </ul>
+    <h3>案例與數據資源</h3>
+    <ul class="doc-ul compact">
+      <li>StuDX Style 官方網站教學實例</li>
+      <li>國立教育政策研究所（NIER）端末利用狀況調查報告</li>
+      <li>國際文憑組織（IB）生成式AI立場聲明</li>
+    </ul>
+    <h3>建議蒐集的現場一手資料</h3>
+    <ul class="doc-ul compact">
+      <li>學校端末使用規範、生成式AI校內規則文本；</li>
+      <li>學習儀表板畫面截圖或簡介資料（含數據項目清單）；</li>
+      <li>ICT支援員的職務說明或工作週誌格式；</li>
+      <li>換機共同調達的說明文件。</li>
+    </ul>
+    <p class="note">備註：本手冊之政策數字（預算額、帳號數、校數）以撰寫時之公開資料為準，建議出發前一個月更新確認，特別是換機進度與生成式AI指引是否有新版發布。</p>
+  </div>
+
+  <div class="docnav-btns">
+    <a href="index.html">← 返回六冊總覽</a>
+    <a href="t2.html">下一冊：主題二・探究導向與跨域課程設計 →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>出訪前讀書會閱讀手冊｜主題一・數位學習與GIGA School政策實踐</p></div></footer>
+
+</body>
+</html>

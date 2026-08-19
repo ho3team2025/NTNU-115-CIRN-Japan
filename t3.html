@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主題三｜學校本位學生支持系統（生徒指導／SEL）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#F1E9DA; --washi-deep:#E9DFC9; --sumi:#242019; --sumi-soft:#4A443B;
+  --indigo:#1F3A52; --indigo-deep:#152A3D; --vermilion:#A8452A; --vermilion-deep:#8B3821;
+  --gold:#B08D4F; --gold-soft:#D9C48F; --moss:#5B6B4C; --line:#D6C8A8;
+  --serif-jp:'Shippori Mincho','Zen Old Mincho',serif;
+  --serif-zh:'Noto Serif TC',serif; --sans-zh:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--washi); color:var(--sumi); font-family:var(--sans-zh); line-height:1.8;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:900px; margin:0 auto; padding:0 28px;}
+:focus-visible{outline:2px solid var(--vermilion); outline-offset:3px;}
+
+.topbar{position:sticky; top:0; z-index:50; background:rgba(241,233,218,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1180px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.brand{font-family:var(--serif-jp); font-weight:700; letter-spacing:.03em; font-size:1rem; color:var(--indigo-deep);}
+.topnav{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;}
+.topnav a{font-family:var(--sans-zh); font-size:.82rem; font-weight:500; border:1px solid transparent; color:var(--sumi-soft); padding:7px 12px; border-radius:3px; transition:all .2s ease;}
+.topnav a:hover{color:var(--indigo-deep); border-color:var(--line);}
+.topnav a.active{background:var(--indigo-deep); color:var(--washi); border-color:var(--indigo-deep);}
+
+.doc-hero{background:var(--indigo-deep); color:var(--washi); padding:50px 0 40px;}
+.back-btn{display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid rgba(241,233,218,.35); color:var(--washi); padding:8px 16px; border-radius:2px; font-size:.8rem; margin-bottom:24px;}
+.back-btn:hover{background:rgba(241,233,218,.1);}
+.doc-hero-top{display:flex; align-items:center; gap:18px; margin-bottom:14px;}
+.doc-num{width:54px; height:54px; border-radius:50%; border:1.5px solid var(--gold-soft); color:var(--gold-soft); font-family:var(--serif-jp); font-weight:700; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.doc-eyebrow{font-size:.75rem; letter-spacing:.2em; color:var(--gold-soft); font-weight:600;}
+.doc-hero h1{font-family:var(--serif-jp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; margin:6px 0 8px;}
+.doc-hero .tag{font-family:var(--serif-zh); color:#CBD8E2; font-size:.98rem; max-width:66ch;}
+
+.doc-toc{position:sticky; top:57px; z-index:40; background:var(--washi-deep); border-bottom:1px solid var(--line); overflow-x:auto;}
+.doc-toc-inner{max-width:900px; margin:0 auto; padding:0 28px; display:flex; gap:4px; white-space:nowrap;}
+.doc-toc a{font-size:.8rem; color:var(--sumi-soft); padding:12px 12px; border-bottom:2px solid transparent;}
+.doc-toc a:hover{color:var(--indigo-deep);}
+
+.doc-body{padding:44px 0 30px;}
+.doc-section{padding:36px 0; border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-section h2{font-family:var(--serif-jp); font-size:1.35rem; font-weight:700; color:var(--indigo-deep); margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+.doc-section h2 .mark{color:var(--vermilion); font-size:1rem;}
+.doc-section h3{font-family:var(--serif-jp); font-size:1.05rem; font-weight:700; color:var(--vermilion-deep); margin:26px 0 10px;}
+.doc-p{font-family:var(--serif-zh); color:var(--sumi-soft); margin-bottom:14px; max-width:74ch; font-size:.98rem;}
+.doc-ul{margin:8px 0 18px 22px; color:var(--sumi-soft); font-size:.94rem;}
+.doc-ul li{margin-bottom:8px;}
+.doc-ul.compact li{margin-bottom:4px;}
+
+.lead-text{font-family:var(--serif-zh); font-size:1.03rem; color:var(--sumi); padding:22px 26px; background:#FBF7EE; border-left:3px solid var(--vermilion); border-radius:0 4px 4px 0; margin-bottom:10px;}
+.tip-box{background:rgba(91,107,76,.08); border:1px dashed var(--moss); border-radius:4px; padding:16px 20px; font-size:.9rem; color:#3E4A34; margin:20px 0;}
+.tip-box b{color:var(--moss); font-family:var(--serif-jp);}
+
+.timeline{position:relative; padding-left:26px; margin:10px 0;}
+.timeline::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1.5px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:20px;}
+.tl-item::before{content:""; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--vermilion); border:2px solid var(--washi); box-shadow:0 0 0 1.5px var(--vermilion);}
+.tl-time{font-family:var(--serif-jp); font-weight:700; color:var(--indigo-deep); font-size:.9rem; margin-bottom:2px;}
+.tl-event{font-size:.9rem; color:var(--sumi-soft);}
+
+table.doc-table{width:100%; border-collapse:collapse; font-size:.86rem; margin:14px 0 22px;}
+table.doc-table th{background:var(--indigo-deep); color:var(--washi); padding:10px 14px; text-align:left; font-family:var(--serif-jp); font-weight:600; font-size:.78rem;}
+table.doc-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--sumi-soft); vertical-align:top;}
+table.doc-table tr:nth-child(even) td{background:#F8F2E3;}
+table.doc-table td:first-child{font-weight:600; color:var(--sumi);}
+
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:16px 0 22px;}
+.stat-card{background:#FBF7EE; border:1px solid var(--line); border-radius:4px; padding:16px 18px;}
+.stat-num{font-family:var(--serif-jp); font-size:1.3rem; font-weight:700; color:var(--vermilion-deep);}
+.stat-label{font-size:.78rem; color:var(--sumi-soft); margin-top:4px;}
+
+.q-list{list-style:none; margin-top:8px;}
+.q-list li{position:relative; padding:13px 0 13px 34px; border-bottom:1px solid var(--line); font-size:.93rem; color:var(--sumi-soft); font-family:var(--serif-zh);}
+.q-list li::before{content:"問"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:var(--vermilion); color:var(--washi); font-size:.65rem; font-family:var(--serif-jp); display:flex; align-items:center; justify-content:center;}
+
+.kw-table{width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px;}
+.kw-table th{text-align:left; padding:9px 14px; font-family:var(--serif-jp); font-size:.76rem; color:var(--gold); border-bottom:2px solid var(--gold);}
+.kw-table td{padding:9px 14px; border-bottom:1px solid var(--line);}
+.kw-table td:nth-child(1){font-weight:600; color:var(--sumi);}
+.kw-table td:nth-child(2){color:var(--vermilion-deep); font-family:var(--serif-jp);}
+.kw-table td:nth-child(3){color:var(--sumi-soft); font-style:italic;}
+
+.note{font-size:.82rem; color:#8C8578; margin-top:26px; border-top:1px dashed var(--line); padding-top:16px;}
+
+.docnav-btns{display:flex; justify-content:space-between; gap:14px; padding:30px 0 60px; flex-wrap:wrap;}
+.docnav-btns a{font-size:.85rem; color:var(--indigo-deep); border:1px solid var(--line); padding:10px 18px; border-radius:2px; background:#FBF7EE;}
+.docnav-btns a:hover{border-color:var(--gold);}
+
+footer{background:var(--sumi); color:var(--washi-deep); padding:36px 0 26px; text-align:center;}
+footer p{font-size:.76rem; color:#8C8578;}
+
+@media (max-width:640px){.topnav{display:none;} .doc-hero{padding:40px 0 30px;}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">115年度國民教育中央輔導團日本出國考察</div>
+    <nav class="topnav">
+      <a href="index.html">總覽</a>
+      <a href="t1.html">主題一</a>
+      <a href="t2.html">主題二</a>
+      <a href="t3.html" class="active">主題三</a>
+      <a href="t4.html">主題四</a>
+      <a href="t5.html">主題五</a>
+      <a href="etiquette.html">禮儀手冊</a>
+    </nav>
+  </div>
+</div>
+
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-btn" href="index.html">← 返回六冊總覽</a>
+    <div class="doc-hero-top">
+      <div class="doc-num">三</div>
+      <div>
+        <div class="doc-eyebrow">對應主題：學校本位學生支持系統（生徒指導／SEL）</div>
+        <h1>學校本位學生支持系統（生徒指導／SEL）</h1>
+      </div>
+    </div>
+    <p class="tag">日本沒有「SEL 課」，但整所學校都是 SEL：日本全人教育參考手冊</p>
+  </div>
+</section>
+
+<nav class="doc-toc">
+  <div class="doc-toc-inner">
+    <a href="#intro">導言</a>
+    <a href="#s1">一・時間軸</a>
+    <a href="#s2">二・生徒指導定義</a>
+    <a href="#s3">三・隱性SEL</a>
+    <a href="#s4">四・道德教科化</a>
+    <a href="#s5">五・數據脈絡</a>
+    <a href="#s6">六・教育相談體制</a>
+    <a href="#s7">七・麹町中學校</a>
+    <a href="#s8">八・台日對照</a>
+    <a href="#s9">九・觀察提問</a>
+    <a href="#s10">十・關鍵詞</a>
+    <a href="#s11">十一・延伸閱讀</a>
+  </div>
+</nav>
+
+<main class="wrap doc-body">
+
+  <div class="doc-section" id="intro">
+    <h2><span class="mark">★</span>導言</h2>
+    <div class="lead-text">日本沒有獨立的「SEL 課」，但社會情緒學習的功能，由特別活動、學級經營、道德科、生徒指導體制四個零件共同承擔——教師「全員都是輔導者」。理解這套「結構內建」而非「外加課程」的邏輯，才能在參訪現場問出真正貼近日本制度的問題，而不是拿著「SEL」這個日本現場不太使用的詞去對話。</div>
+    <p class="doc-p">這套引以為傲的系統，正面對不登校連年攀升、教師過勞的雙重壓力測試——制度的美與制度的疲勞同時在場，這是本主題希望呈現的真實日本。</p>
+    <div class="tip-box"><b>💡 使用建議｜</b>座談提問時，建議把「貴校如何實施 SEL？」改成「發達支持的生徒指導在日常授課與學級活動中如何體現？」——用對語彙，得到的答案會從抽象客套降到具體操作層。</div>
+  </div>
+
+  <div class="doc-section" id="s1">
+    <h2><span class="mark">一</span>政策發展時間軸一覽</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">1947〜</div><div class="tl-event">戰後新學制；「特別活動」逐步制度化——班會、學生會、學校行事、掃除給食成為正式課程一部分</div></div>
+      <div class="tl-item"><div class="tl-time">1965</div><div class="tl-event">「生徒指導」一詞的制度起點確立</div></div>
+      <div class="tl-item"><div class="tl-time">1995</div><div class="tl-event">學校諮商師（SC）配置事業開始</div></div>
+      <div class="tl-item"><div class="tl-time">2008</div><div class="tl-event">學校社工（SSW）事業開始</div></div>
+      <div class="tl-item"><div class="tl-time">2010</div><div class="tl-event">《生徒指導提要》初版公布</div></div>
+      <div class="tl-item"><div class="tl-time">2011</div><div class="tl-event">大津市中學生霸凌自殺事件，引發全國性震撼</div></div>
+      <div class="tl-item"><div class="tl-time">2013</div><div class="tl-event">《霸凌防止對策推進法》立法；道德教科化進入議程</div></div>
+      <div class="tl-item"><div class="tl-time">2015</div><div class="tl-event">中央教育審議會「團隊學校」答申：SC、SSW 納入學校體制</div></div>
+      <div class="tl-item"><div class="tl-time">2016</div><div class="tl-event">《教育機會確保法》公布：不登校支援的法源，承認學校外學習</div></div>
+      <div class="tl-item"><div class="tl-time">2018／2019</div><div class="tl-event">「特別的教科 道德」小學／中學正式實施——「思考、討論的道德」取代讀本德目背誦</div></div>
+      <div class="tl-item"><div class="tl-time">2014–2019</div><div class="tl-event">麹町中學校工藤勇一改革：廢定考、廢固定班導、廢強制作業</div></div>
+      <div class="tl-item"><div class="tl-time">2021</div><div class="tl-event">《令和的日本型學校教育》答申：明文堅持學校全人功能不因數位化而外包</div></div>
+      <div class="tl-item"><div class="tl-time">2022.6</div><div class="tl-event">《兒童基本法》成立（兒童權利公約入國內法）</div></div>
+      <div class="tl-item"><div class="tl-time">2022.12</div><div class="tl-event">《生徒指導提要》全面改訂：2軸3類4層、支援導向、校規檢視</div></div>
+      <div class="tl-item"><div class="tl-time">2023.3</div><div class="tl-event">COCOLO 方案（不登校對策緊急方案）公布</div></div>
+      <div class="tl-item"><div class="tl-time">2023.4</div><div class="tl-event">兒童家庭廳成立；部活動地域移行開始階段實施</div></div>
+      <div class="tl-item"><div class="tl-time">近年</div><div class="tl-event">不登校（小中）逾34.6萬人，連續多年增加；霸凌認知件數逾73萬件</div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="s2">
+    <h2><span class="mark">二</span>「生徒指導」不是管教——先校正翻譯</h2>
+    <h3>2.1　定義</h3>
+    <p class="doc-p">「生徒指導」直譯成中文容易誤解為訓導／管教。《生徒指導提要》（2022）的定義是：支持兒童與學生自發性、主體性地發展，使其能在社會中活出自己的教育活動；其目的是培養「自己指導能力」——自己發現課題、自己判斷、自己行動、自己負責的能力。涵蓋範圍是全體學生的日常發展，而不只是問題行為處理。</p>
+    <p class="doc-p">實務上它由全體教師共同承擔——這是與台灣最大的結構差異：台灣把輔導專業化（輔導教師、專輔人員、輔導室），日本把輔導全員化（每位教師都做生徒指導，SC／SSW 是外部專業的補位）。兩種模式各有代價，建議帶著「各自的成本是什麼」去觀察，而非預設哪個模式較優。</p>
+    <h3>2.2　《生徒指導提要》2022 全面改訂：從「對應問題」到「支持發展」</h3>
+    <p class="doc-p">改訂版的核心架構是「2軸3類4層」，是日方座談時會直接使用的術語：</p>
+    <table class="doc-table">
+      <thead><tr><th>層次</th><th>類型</th><th>對象與場域</th></tr></thead>
+      <tbody>
+        <tr><td>第1層</td><td>發達支持的生徒指導</td><td>全體學生・日常課堂與活動中</td></tr>
+        <tr><td>第2層</td><td>課題預防的生徒指導—未然防止教育</td><td>全體學生</td></tr>
+        <tr><td>第3層</td><td>課題預防的生徒指導—早期發現對應</td><td>出現徵兆者</td></tr>
+        <tr><td>第4層</td><td>困難課題對應的生徒指導</td><td>特定學生・跨專業協作</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">2軸則是「先行的、常態的（プロアクティブ）」與「即應的、繼續的（リアクティブ）」。改訂的三個方向值得記住：</p>
+    <ul class="doc-ul">
+      <li><b>支援導向</b>：從「問題行為的指導」重心移往「發達支持」——與台灣三級輔導（發展性→介入性→處遇性）的階層邏輯高度同構，適合直接對照（日方4層 vs 台灣三級輔導）；</li>
+      <li><b>兒童權利入框架</b>：呼應《兒童基本法》，明文納入兒童權利公約四原則（禁止歧視、最佳利益、生存發展、意見表明）——「聽取學生意見」從美德變成義務；</li>
+      <li><b>校規檢視</b>：回應「黑心校規」（髮色申報、內衣顏色規定等）的社會爭議，要求校規公開、定期檢視、學生參與修訂——觀察點：參訪學校的校規是否公開於官網？學生會是否參與過修訂？這是檢驗提要落地程度的試紙。</li>
+    </ul>
+    <h3>2.3　「SEL」這個詞在日本的位置</h3>
+    <p class="doc-p">SEL（社會情緒學習）在日本不是官方政策語彙：文部科學省文件使用「心的教育」「非認知能力」「社會情動的技能」（OECD 譯語）；學界有 SEL 研究社群與在地化方案，但未進入指導要領。因此在座談與觀課提問時，建議優先使用日方的制度語彙，才能得到具體操作層的回答，而非抽象客套的回應。</p>
+  </div>
+
+  <div class="doc-section" id="s3">
+    <h2><span class="mark">三</span>日本的隱性 SEL：特別活動（Tokkatsu）</h2>
+    <h3>3.1　什麼是特別活動</h3>
+    <p class="doc-p">「特別活動」是日本課程結構中與各學科並列的正式領域，包含四塊：學級活動（班會）、兒童會／生徒會活動（學生自治）、社團活動（小學）、學校行事（運動會、文化祭、修學旅行等）。再加上不在課表上、卻無日不有的日常經營活動——晨會暮會、給食當番、清掃活動、班級職務分工、值日生——共同構成日本學校的社會情緒學習基盤。</p>
+    <p class="doc-p">其教育邏輯是：社會情緒能力不靠教材教，靠「共同生活的真實責任」練。孩子每天輪流為全班配餐（衛生、責任、感謝）、打掃自己使用的空間（自理、公共性）、在班會中討論並決定班級事務（民主審議、合意形成）、在運動會與文化祭中經歷長週期的協作與挫折（目標管理、情緒調節）。這套模式已被規模化地引進海外（如埃及的日本式學校），是日本教育少數的整體制度輸出案例。</p>
+    <h3>3.2　課間觀察重點</h3>
+    <p class="doc-p">特別活動的精華多半發生在課間，而非課堂中。建議把握以下時段進行觀察：</p>
+    <table class="doc-table">
+      <thead><tr><th>時段</th><th>觀察重點</th></tr></thead>
+      <tbody>
+        <tr><td>晨會（約10–15分）</td><td>誰主持？（通常是學生值日生，不是教師）健康觀察怎麼做？今日目標由誰訂？</td></tr>
+        <tr><td>給食時間</td><td>當番的分工流程、等待與感謝的儀式、教師與學生同桌吃什麼聊什麼</td></tr>
+        <tr><td>清掃時間（約15分）</td><td>分工表、教師是否一起掃、學生的投入程度——這是「自理主義」文化的日常展演</td></tr>
+        <tr><td>暮會</td><td>一日回顧的形式：有無「今日的好事分享」之類的情緒性儀式</td></tr>
+        <tr><td>教室牆面（隨時可看）</td><td>學級目標、職務分工表、班級歌／班旗、生日榜——教室佈置是學級經營的X光片</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box"><b>💡 觀察工具建議｜</b>可設計一張「課間觀察單」，依上表五欄，每所學校填一張。累積多校的橫向比較，就是報告 SEL 章節的第一手骨架。</div>
+    <h3>3.3　學級經營：一切的容器</h3>
+    <p class="doc-p">「學級經營」是日本教師專業的核心語彙——班級不只是管理單位，而是學習與生活的共同體，其品質被視為學力與生徒指導的共同地基。這也是《令和的日本型學校教育》答申堅持「不讓數位化溶解班級共同體」的理由所在。</p>
+  </div>
+
+  <div class="doc-section" id="s4">
+    <h2><span class="mark">四</span>道德教科化：「特別的教科 道德」</h2>
+    <ul class="doc-ul">
+      <li><b>背景</b>：2011年大津市中學生霸凌自殺事件引發全國震撼，2013年《霸凌防止對策推進法》立法，道德教科化作為配套進入議程——理解這個起源，才能理解其爭議所在；</li>
+      <li><b>制度</b>：小學2018、中學2019正式實施。從「副讀本＋德目」升格為有檢定教科書、有評量的正式學科——但評量採記述式（文字描述學生的成長，不打分數、不排名、不入升學計分）；</li>
+      <li><b>教學法轉向</b>：口號是「思考、討論的道德」——從「讀故事、說教訓」轉向兩難討論與多元觀點。觀課若遇道德課，重點看：教師是否真的容納異見？還是討論半天仍收斂到預設的德目？</li>
+      <li><b>爭議面</b>：檢定教科書使國家對價值教育的介入程度升高，是學界持續關注的爭點，參訪時建議聽多於問。</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s5">
+    <h2><span class="mark">五</span>數據脈絡：制度的美，與制度的壓力測試</h2>
+    <p class="doc-p">以下為建議記住的量級（以近年文部科學省調查為基準，出發前建議更新最新一輪數字）：</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">約34.6萬人</div><div class="stat-label">不登校（小中學），占比約3.7%，連續多年增加——每班平均1人以上</div></div>
+      <div class="stat-card"><div class="stat-num">逾73萬件</div><div class="stat-label">霸凌認知件數——反映「積極認知」政策，通報越多≠惡化</div></div>
+      <div class="stat-card"><div class="stat-num">逾1,300件</div><div class="stat-label">霸凌重大事態——法定調查機制啟動的嚴重案件，持續增加</div></div>
+      <div class="stat-card"><div class="stat-num">約400人前後</div><div class="stat-label">兒童學生自殺（每年）——已是政策文件明列的最優先課題</div></div>
+      <div class="stat-card"><div class="stat-num">逾7,000人</div><div class="stat-label">教職員精神疾患休職——支持者自身的耗竭</div></div>
+    </div>
+    <h3>COCOLO 方案（2023）三支柱</h3>
+    <ul class="doc-ul">
+      <li><b>學習多樣化學校</b>（原「不登校特例校」）：課程彈性化的專設學校，目標各都道府縣皆設、長期擴至數百校；</li>
+      <li><b>校內教育支援中心</b>（校內的「別室」支援空間）：讓無法進教室的孩子留在學校生態系內；</li>
+      <li><b>一人一機的活用</b>：以端末的心情記錄、線上學習維繫連結——GIGA 與生徒指導在此交會（可與主題一互相對照）。</li>
+    </ul>
+    <p class="doc-p">另一個結構變動是部活動地域移行（2023年起階段實施）：假日社團活動移交地域團體，動機是教師減負＋少子化下的存續。但部活動長期承擔著日本中學生的歸屬感與師生連結功能——移出去之後，這些 SEL 功能由誰接住，是值得深入追問的問題。</p>
+  </div>
+
+  <div class="doc-section" id="s6">
+    <h2><span class="mark">六</span>教育相談體制：團隊學校</h2>
+    <ul class="doc-ul">
+      <li><b>學校諮商師（SC）</b>：1995年起配置，多為臨床心理士，每週到校一至數日的外部專業者（非專任）——與台灣專任輔導教師制度的根本差異；</li>
+      <li><b>學校社工（SSW）</b>：2008年起，處理家庭、福祉端連結；</li>
+      <li><b>養護教諭與保健室</b>：日本特色——保健室不只是醫務室，更是心理避風港，「保健室登校」（能到保健室但進不了教室）是被制度承認的中間狀態；</li>
+      <li><b>「團隊學校」</b>（2015年答申）：把SC、SSW、部活動指導員等專業者納入學校團隊，回應「教師包辦一切」的極限。</li>
+    </ul>
+    <div class="tip-box"><b>💡 觀察建議｜</b>參訪時可留意保健室與相談室的空間位置與可及性（在熱鬧走廊還是隱蔽角落？門開著還是關著？）——空間安排透露一所學校對求助的真實態度。</div>
+  </div>
+
+  <div class="doc-section" id="s7">
+    <h2><span class="mark">七</span>制度化 SEL 的激進案例：麹町中學校</h2>
+    <h3>7.1　工藤勇一改革（2014–2019）的邏輯</h3>
+    <p class="doc-p">麹町的三個「廢除」不是獵奇，是一套完整的哲學——問題不在孩子，在制度設計。與其投入更多輔導資源去修補制度製造的傷（補強式思維），不如直接移除壓力源（設計式思維）：</p>
+    <table class="doc-table">
+      <thead><tr><th>廢除</th><th>替代設計</th><th>針對的制度病</th></tr></thead>
+      <tbody>
+        <tr><td>定期考試</td><td>單元測驗＋可申請再測（以最佳成績計）</td><td>一試定江山逼出的短期衝刺與習得性無助；再測制把評量從「審判」變回「學習工具」</td></tr>
+        <tr><td>固定班導</td><td>全員擔任制（學年教師團隊共同負責，學生可自選商談對象）</td><td>「導師運氣」問題；師生不合時無處可逃的結構</td></tr>
+        <tr><td>強制作業</td><td>自主學習規劃</td><td>「為交而寫」的假學習；把學習的所有權還給學生</td></tr>
+      </tbody>
+    </table>
+    <p class="doc-p">貫穿的關鍵詞是「自律」與「當事者意識」（把自己視為問題的當事人而非旁觀者）。工藤的名言邏輯：教育的目標不是「讓孩子不出問題」，而是「讓孩子有能力處理問題」——這其實就是《生徒指導提要》「自己指導能力」的激進實踐版。</p>
+    <h3>7.2　觀察焦點：後工藤時代</h3>
+    <p class="doc-p">工藤已於2019年離任，這對台灣是刀刀見骨的參考問題：我們的學校創新常隨校長調動而人亡政息。建議的觀察與提問方向：</p>
+    <ul class="doc-ul">
+      <li>三個「廢除」今天還剩幾個？哪些被調整回來了？調整的決策過程是什麼？</li>
+      <li>全員擔任制運作的實務細節：學生「選擇商談對象」的頻率與分布？有沒有無人選的教師？怎麼處理？</li>
+      <li>新進教師如何被社會化進這套非典型制度？</li>
+      <li>家長端的支持結構：當年的反對聲音如何被處理？現在的新生家長是否買單？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s8">
+    <h2><span class="mark">八</span>台日對照速覽表</h2>
+    <table class="doc-table">
+      <thead><tr><th>面向</th><th>日本</th><th>台灣</th></tr></thead>
+      <tbody>
+        <tr><td>基本模式</td><td>生徒指導全員化（每位教師都是輔導者）＋SC／SSW外部補位</td><td>輔導專業化（專任輔導教師、專輔人員、輔導室）＋導師制</td></tr>
+        <tr><td>層級架構</td><td>提要2軸3類4層</td><td>三級輔導（發展性、介入性、處遇性）</td></tr>
+        <tr><td>SEL載體</td><td>特別活動＋學級經營＋道德科（結構內建）</td><td>綜合活動領域＋近年SEL方案推動（偏外加課程）</td></tr>
+        <tr><td>道德・價值教育</td><td>獨立設科、檢定教科書</td><td>無獨立道德科，融入各領域與議題</td></tr>
+        <tr><td>心理專業人力</td><td>SC非專任到校（週1–2日為常態）</td><td>專任輔導教師入編制</td></tr>
+        <tr><td>不登校對應</td><td>教育機會確保法＋COCOLO（承認校外、多樣化學習）</td><td>中介教育、實驗教育三法脈絡</td></tr>
+        <tr><td>隱性課程</td><td>掃除、給食、部活（生活即教育）</td><td>外掃區與午餐制度存在但教育論述較弱</td></tr>
+        <tr><td>共同壓力</td><td>不登校破紀錄、教師過勞、少子化</td><td>學生心理健康惡化、輔導人力吃緊、少子化——兩國痛點高度同構</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s9">
+    <h2><span class="mark">九</span>現場觀察建議與提問方向</h2>
+    <ul class="q-list">
+      <li>十年ICT沉浸後，教師的備課思維具體改變了什麼？「非螢幕時間」的設計細節：哪些時段、誰決定、學生反應如何？</li>
+      <li>一週的學級活動（班會）實際怎麼用？學生議題與教師議題的比例？</li>
+      <li>給食與清掃的教育意圖，教師之間有共同語言嗎？還是「本來就這樣做」？（測試隱性課程的自覺程度）</li>
+      <li>《生徒指導提要》改訂後，學校實務上具體改了什麼？（若答不出來，本身就是重要發現）</li>
+      <li>學習儀表板的心理感受數據與生徒指導體制如何銜接？數據看板上的「心情低落」由誰負責回應？</li>
+      <li>部活動地域移行的進度與最大阻力？移行後學生歸屬感與師生連結的替代設計？</li>
+      <li>IB課程學校的Advisory／CAS與日本傳統特別活動如何並存？有取捨掉什麼嗎？</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="s10">
+    <h2><span class="mark">十</span>關鍵詞三語對照表</h2>
+    <table class="kw-table">
+      <thead><tr><th>中文</th><th>日文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>生徒指導</td><td>生徒指導</td><td>Student guidance</td></tr>
+        <tr><td>生徒指導提要</td><td>生徒指導提要</td><td>Handbook of Student Guidance</td></tr>
+        <tr><td>自己指導能力</td><td>自己指導能力</td><td>Self-guidance capacity</td></tr>
+        <tr><td>發達支持的生徒指導</td><td>発達支持的生徒指導</td><td>Developmental student guidance</td></tr>
+        <tr><td>特別活動</td><td>特別活動（特活／Tokkatsu）</td><td>Tokkatsu (special activities)</td></tr>
+        <tr><td>學級經營</td><td>学級経営</td><td>Classroom management (community building)</td></tr>
+        <tr><td>清掃活動</td><td>清掃活動・掃除当番</td><td>Cleaning time / cleaning duty</td></tr>
+        <tr><td>部活動地域移行</td><td>部活動の地域移行</td><td>Community transfer of club activities</td></tr>
+        <tr><td>特別的教科 道德</td><td>特別の教科 道徳</td><td>Morality as a formal subject</td></tr>
+        <tr><td>霸凌</td><td>いじめ</td><td>Bullying (ijime)</td></tr>
+        <tr><td>不登校</td><td>不登校（futōkō）</td><td>School non-attendance</td></tr>
+        <tr><td>保健室登校</td><td>保健室登校</td><td>Attending only the nurse's office</td></tr>
+        <tr><td>學習多樣化學校</td><td>学びの多様化学校</td><td>Diversified learning schools</td></tr>
+        <tr><td>學校諮商師</td><td>スクールカウンセラー（SC）</td><td>School counselor</td></tr>
+        <tr><td>學校社工</td><td>スクールソーシャルワーカー（SSW）</td><td>School social worker</td></tr>
+        <tr><td>團隊學校</td><td>チーム学校</td><td>Team school</td></tr>
+        <tr><td>黑心校規</td><td>ブラック校則</td><td>Unreasonable school rules</td></tr>
+        <tr><td>非認知能力</td><td>非認知能力・社会情動的スキル</td><td>Non-cognitive / social-emotional skills</td></tr>
+        <tr><td>全員擔任制</td><td>全員担任制</td><td>All-staff advisory system</td></tr>
+        <tr><td>當事者意識</td><td>当事者意識</td><td>Sense of ownership / agency</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="doc-section" id="s11">
+    <h2><span class="mark">十一</span>延伸閱讀資源</h2>
+    <h3>政策文件</h3>
+    <ul class="doc-ul compact">
+      <li>《生徒指導提要（改訂版）》（2022）第1章：基本概念與2軸3類4層</li>
+      <li>文部科學省 COCOLO 方案本文（政策三支柱）</li>
+      <li>文部科學省年度《問題行動・不登校等調查》最新結果概要</li>
+    </ul>
+    <h3>案例與比較資料</h3>
+    <ul class="doc-ul compact">
+      <li>工藤勇一《學校的「理所當然」，我不做了》——「三個廢除」章節</li>
+      <li>Tokkatsu模式的英文論著（可檢索關鍵字 "Tokkatsu"）——國際輸出的學術整理</li>
+      <li>台灣端對照：學生輔導法與三級輔導架構簡表（自製一頁，座談比較用）</li>
+    </ul>
+    <h3>建議蒐集的現場一手資料</h3>
+    <ul class="doc-ul compact">
+      <li>學級活動（班會）的年間指導計畫表；</li>
+      <li>掃除當番表、職務分工表的實物照片（徵得同意）；</li>
+      <li>校規文本（比對「校規檢視」前後版本尤佳）；</li>
+      <li>麹町的單元測驗、再測制度說明文件；</li>
+      <li>各校的霸凌防止基本方針（依法每校必須公開，官網可先下載）；</li>
+      <li>保健室、相談室的使用規則或簡介。</li>
+    </ul>
+    <p class="note">備註：統計數字以近年文部科學省調查為基準，建議出發前一個月更新最新年度數據與COCOLO方案進度。</p>
+  </div>
+
+  <div class="docnav-btns">
+    <a href="t2.html">← 上一冊：主題二・探究導向與跨域課程設計</a>
+    <a href="t4.html">下一冊：主題四・授業研究與教師專業學習社群 →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>出訪前讀書會閱讀手冊｜主題三・學校本位學生支持系統（生徒指導／SEL）</p></div></footer>
+
+</body>
+</html>
